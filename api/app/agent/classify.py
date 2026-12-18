@@ -24,12 +24,24 @@ MAX_BODY_CHARS = 20_000
 
 
 def _client() -> anthropic.Anthropic:
+    """Build a client, preferring an explicit key but falling back to the SDK chain.
+
+    With no key in .env the SDK resolves credentials itself: ANTHROPIC_API_KEY
+    from the environment, then ANTHROPIC_AUTH_TOKEN, then the profile written by
+    `ant auth login`. That last one is the reason this falls back rather than
+    failing — it means no long-lived secret has to sit in a file.
+    """
     settings = get_settings()
-    if not settings.anthropic_api_key:
+    if settings.anthropic_api_key:
+        return anthropic.Anthropic(api_key=settings.anthropic_api_key)
+    try:
+        return anthropic.Anthropic()
+    except Exception as exc:  # noqa: BLE001 - re-raised with a usable instruction
         raise RuntimeError(
-            "ANTHROPIC_API_KEY is not set. Copy .env.example to .env and fill it in."
-        )
-    return anthropic.Anthropic(api_key=settings.anthropic_api_key)
+            "No Anthropic credentials found. Either run `ant auth login`, or copy "
+            "`.env.example` to `.env` and set ANTHROPIC_API_KEY. "
+            "Run `ant auth status` to see which source is active."
+        ) from exc
 
 
 def _system_blocks(profile: BusinessProfile) -> list[dict]:

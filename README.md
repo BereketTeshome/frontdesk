@@ -38,7 +38,13 @@ Phase 1 — ingest and classify. Raw enquiry text in, structured qualification o
 cd api && python -m venv .venv && .venv/Scripts/pip install -e ".[dev]"
 ```
 
-Copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY`, then:
+Authenticate once, either way:
+
+```bash
+ant auth login          # stores a profile the SDK reads automatically
+```
+
+or copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY`. Then:
 
 ```bash
 cd api && .venv/Scripts/python -m uvicorn app.main:app --reload
