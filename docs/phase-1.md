@@ -29,4 +29,8 @@ in phase 3 has something stable to grade.
   this; if it's zero, the prompt needs to grow or caching should come out.
 - **How much does effort matter here?** Classification is not a deep reasoning
   task. If `low` scores the same as `medium`, that's most of the per-enquiry
-  cost gone — and a good post.
+  cost gone — and a good post. (Anthropic-only; Gemini has no equivalent knob.)
+- **How far does a free Flash-tier model get?** The whole project runs on
+  Gemini's free tier. If it scores well on the golden set, that is the more
+  interesting result than a frontier model scoring well — and it is the one
+  worth writing up.

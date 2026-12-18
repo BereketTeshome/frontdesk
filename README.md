@@ -38,13 +38,16 @@ Phase 1 — ingest and classify. Raw enquiry text in, structured qualification o
 cd api && python -m venv .venv && .venv/Scripts/pip install -e ".[dev]"
 ```
 
-Authenticate once, either way:
+Get a free Gemini API key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey)
+— no credit card. Copy `.env.example` to `.env` and set `GEMINI_API_KEY`.
+
+Check which models your key can call, and pin one in `.env`:
 
 ```bash
-ant auth login          # stores a profile the SDK reads automatically
+cd api && .venv/Scripts/python -m app.providers.gemini --list-models
 ```
 
-or copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY`. Then:
+Then run the API:
 
 ```bash
 cd api && .venv/Scripts/python -m uvicorn app.main:app --reload
@@ -59,5 +62,24 @@ cd api && .venv/Scripts/python -m app.agent.classify --file ../evals/datasets/sa
 Run the evals:
 
 ```bash
-cd evals && python run_evals.py
+cd evals && ../api/.venv/Scripts/python run_evals.py
+```
+
+## Providers
+
+The agent does not know which vendor answers it. A provider takes a system
+prompt, a user message, and a Pydantic model, and returns JSON matching it —
+converting to its own schema dialect on the way, since Anthropic wants
+`additionalProperties: false` and Gemini wants `nullable`.
+
+| Provider | Cost | Notes |
+| --- | --- | --- |
+| `gemini` | Free tier, no card | Default. ~10 req/min, 1,500/day |
+| `anthropic` | Paid | `pip install -e ".[anthropic]"` first |
+
+Swapping is one flag, which makes cross-model comparison a normal eval run:
+
+```bash
+python run_evals.py --provider gemini --label gemini-baseline
+python run_evals.py --provider anthropic --label opus-comparison
 ```

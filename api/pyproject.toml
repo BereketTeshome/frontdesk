@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Inbound enquiry agent for small service businesses"
 requires-python = ">=3.11"
 dependencies = [
-    "anthropic>=0.69",
+    "httpx>=0.27",
     "fastapi>=0.115",
     "uvicorn[standard]>=0.32",
     "pydantic>=2.9",
@@ -13,7 +13,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.3", "pytest-asyncio>=0.24", "httpx>=0.27"]
+# Only needed to run the Anthropic provider; the default path is free.
+anthropic = ["anthropic>=0.69"]
+dev = ["pytest>=8.3", "pytest-asyncio>=0.24"]
 
 [build-system]
 requires = ["setuptools>=68"]

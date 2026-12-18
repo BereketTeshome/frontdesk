@@ -13,12 +13,19 @@ class Settings(BaseSettings):
         env_file=(REPO_ROOT / ".env"), env_prefix="", extra="ignore"
     )
 
-    anthropic_api_key: str = ""
+    # Which vendor answers. Gemini is the default because its free tier needs
+    # no card; nothing in the agent depends on that choice.
+    frontdesk_provider: str = "gemini"
 
-    # Kept in the environment rather than hardcoded so the eval runner can
-    # sweep models and effort levels without touching application code.
-    frontdesk_model: str = "claude-opus-5"
+    # Empty means "whatever the provider's default is", so switching provider
+    # does not require also knowing its model IDs.
+    frontdesk_model: str = ""
+
+    # Anthropic-only. Other providers ignore it.
     frontdesk_effort: str = "medium"
+
+    gemini_api_key: str = ""
+    anthropic_api_key: str = ""
 
 
 @lru_cache

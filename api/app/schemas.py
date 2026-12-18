@@ -118,6 +118,7 @@ class ClassificationRecord(BaseModel):
 
     enquiry_id: str
     classification: Classification
+    provider: str
     model: str
     effort: str
     input_tokens: int = 0

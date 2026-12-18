@@ -47,3 +47,31 @@ visible and diffable rather than buried in a prompt string.
 
 The system prompt is ordered stable-half-first so that editing one tenant's
 rules doesn't invalidate the shared prefix.
+
+## 2026-12-18 — The model layer is swappable, because the budget is zero
+
+Constraint: no spend, no card. That rules out the Anthropic API for now, and
+local models too — the dev machine is an i3 with 8GB of RAM, where anything
+small enough to fit is too weak for the judgment this agent makes.
+
+Gemini's free tier takes no card (~10 req/min, 1,500/day), which is far more
+than a 12-case eval needs. But building directly against one vendor's free tier
+would hardcode a temporary constraint into the design.
+
+So providers sit behind one method: take a system prompt, a user message, and a
+Pydantic model; return JSON matching it. Each provider converts to its own
+schema dialect — Anthropic wants `additionalProperties: false` on every object
+and rejects numeric constraints; Gemini wants no `$ref`, no
+`additionalProperties`, and `nullable: true` instead of an `anyOf` with a null
+branch. `app/agent/schema_tools.py` renders both from the same model, so the
+schema stays single-source.
+
+The side effect is better than the workaround: comparing models across vendors
+is now `--provider gemini` versus `--provider anthropic` on the same golden set.
+
+## 2026-12-18 — Providers declare their own safe concurrency
+
+The eval runner used a fixed four workers. On a 10-req/min free tier that
+trips the rate limit on nearly every run. Rather than hardcoding a lower
+number, each provider publishes `safe_concurrency` and the runner defaults to
+it. The rate limit is a property of the provider, so it belongs there.

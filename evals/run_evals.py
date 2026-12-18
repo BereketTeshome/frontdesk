@@ -1,8 +1,8 @@
 """Run the classification eval against the golden dataset.
 
-    python run_evals.py                      # default model and effort
-    python run_evals.py --effort low         # sweep one dimension
-    python run_evals.py --model claude-sonnet-5 --label sonnet-baseline
+    python run_evals.py                              # configured provider
+    python run_evals.py --model gemini-flash-latest  # pin a model
+    python run_evals.py --provider anthropic --label opus-run
 
 Writes a timestamped JSON result to results/ so runs can be diffed over time.
 """
@@ -20,8 +20,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "api"))
 
 from app.agent.classify import classify  # noqa: E402
+from app.providers.registry import available, get_provider  # noqa: E402
 from app.sample_business import SAMPLE_PROFILE  # noqa: E402
 from app.schemas import Enquiry  # noqa: E402
+
+from app.config import get_settings  # noqa: E402
 
 from scorers import CaseResult, score_case, summarize  # noqa: E402
 
@@ -34,11 +37,11 @@ def load_cases(path: Path) -> list[dict]:
         return [json.loads(line) for line in handle if line.strip()]
 
 
-def run_case(case: dict, model: str | None, effort: str | None) -> tuple[CaseResult, dict]:
+def run_case(case: dict, provider, model: str | None, effort: str | None) -> tuple[CaseResult, dict]:
     enquiry = Enquiry(
         id=case["id"], subject=case.get("subject"), body=case["body"], source="email"
     )
-    record = classify(enquiry, SAMPLE_PROFILE, model=model, effort=effort)
+    record = classify(enquiry, SAMPLE_PROFILE, provider=provider, model=model, effort=effort)
     c = record.classification
     actual = {
         "intent": c.intent.value,
@@ -70,9 +73,9 @@ def main() -> int:
     details: dict[str, dict] = {}
     failures: list[tuple[dict, Exception]] = []
 
-    with ThreadPoolExecutor(max_workers=args.concurrency) as pool:
+    with ThreadPoolExecutor(max_workers=concurrency) as pool:
         futures = {
-            pool.submit(run_case, case, args.model, args.effort): case for case in cases
+            pool.submit(run_case, case, provider, model, args.effort): case for case in cases
         }
         for future, case in futures.items():
             try:
@@ -115,14 +118,16 @@ def main() -> int:
 
     RESULTS_DIR.mkdir(exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    label = args.label or f"{args.model or 'default'}-{args.effort or 'default'}"
-    out_path = RESULTS_DIR / f"{stamp}-{label}.json"
+    label = args.label or f"{provider.name}-{model}"
+    safe_label = "".join(c if c.isalnum() or c in "-_." else "-" for c in label)
+    out_path = RESULTS_DIR / f"{stamp}-{safe_label}.json"
     out_path.write_text(
         json.dumps(
             {
                 "label": label,
                 "run_at": stamp,
-                "model": args.model,
+                "provider": provider.name,
+                "model": model,
                 "effort": args.effort,
                 "summary": summary,
                 "cases": [
