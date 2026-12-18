@@ -22,9 +22,8 @@ sys.path.insert(0, str(ROOT / "api"))
 from app.agent.classify import classify  # noqa: E402
 from app.providers.registry import available, get_provider  # noqa: E402
 from app.sample_business import SAMPLE_PROFILE  # noqa: E402
-from app.schemas import Enquiry  # noqa: E402
-
 from app.config import get_settings  # noqa: E402
+from app.schemas import Enquiry  # noqa: E402
 
 from scorers import CaseResult, score_case, summarize  # noqa: E402
 
@@ -60,14 +59,29 @@ def run_case(case: dict, provider, model: str | None, effort: str | None) -> tup
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run the Frontdesk classification eval.")
+    parser.add_argument("--provider", default=None, choices=available())
     parser.add_argument("--model", default=None)
     parser.add_argument("--effort", default=None, choices=["low", "medium", "high", "xhigh", "max"])
     parser.add_argument("--label", default=None, help="Name this run in the results file.")
-    parser.add_argument("--concurrency", type=int, default=4)
+    parser.add_argument(
+        "--concurrency",
+        type=int,
+        default=None,
+        help="Defaults to what the provider says its rate limit tolerates.",
+    )
     args = parser.parse_args()
 
+    # Built once and shared: constructing per case would re-read credentials and,
+    # on providers holding a connection pool, discard it every time.
+    provider = get_provider(args.provider)
+    concurrency = args.concurrency or provider.safe_concurrency
+    model = args.model or get_settings().frontdesk_model or provider.default_model
+
     cases = load_cases(DATASET)
-    print(f"Running {len(cases)} cases...\n")
+    print(
+        f"Running {len(cases)} cases on {provider.name}/{model} "
+        f"(concurrency {concurrency})\n"
+    )
 
     results: list[CaseResult] = []
     details: dict[str, dict] = {}
