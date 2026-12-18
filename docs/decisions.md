@@ -75,3 +75,42 @@ The eval runner used a fixed four workers. On a 10-req/min free tier that
 trips the rate limit on nearly every run. Rather than hardcoding a lower
 number, each provider publishes `safe_concurrency` and the runner defaults to
 it. The rate limit is a property of the provider, so it belongs there.
+
+## 2026-12-18 — Pin a versioned model ID, never `-latest`
+
+`gemini-flash-latest` resolves to whatever Google currently considers newest.
+That is fine for an app and wrong for an eval: when the alias moves, the
+golden-set score changes and there is no way to tell whether the prompt
+regressed or the model did. Runs are pinned to a versioned ID so a score change
+has exactly one possible cause.
+
+## 2026-12-18 — Free-tier latency, not accuracy, picks the model
+
+Probed four free models on the same hard case (in-sector, 25k budget, but
+WordPress is out of scope). All four answered correctly. Latency did not agree:
+
+| Model | Latency |
+| --- | --- |
+| `gemini-3.5-flash-lite` | 2.1s |
+| `gemini-3.8-flash` | 19.4s |
+| `gemini-3.5-flash` | 108s |
+| `gemini-4-hydrogen` | 362s |
+
+The free tier queues larger models aggressively. At six minutes per enquiry a
+12-case eval takes over half an hour, which kills the iterate-and-rerun loop
+the eval harness exists to support. So `gemini-3.8-flash` is the default and
+`gemini-3.5-flash-lite` is the fast pass for prompt iteration.
+
+All four reported confidence between 0.95 and 1.00 on a case needing a scope
+judgment. That is early evidence for the calibration worry in `phase-1.md`:
+if confidence never drops, nothing downstream should sort by it.
+
+## 2026-12-18 — Transport errors are provider errors
+
+A slow model raised a raw `httpx.ReadTimeout` straight through the agent. On a
+free tier that is a routine event, not an exceptional one. The provider now
+retries timeouts and transport failures with backoff and reports them as
+`ProviderError` with a next step. `gemini-4-hydrogen` only completed at all
+because of this retry path. The HTTP behaviour is covered offline with
+`httpx.MockTransport`, so the retry, rate-limit, 404 and blocked-content paths
+are tested without touching the network.

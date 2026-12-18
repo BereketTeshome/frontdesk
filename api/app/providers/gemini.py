@@ -34,7 +34,14 @@ class GeminiProvider:
     default_model = "gemini-flash-latest"
     safe_concurrency = SAFE_CONCURRENCY
 
-    def __init__(self, api_key: str | None = None) -> None:
+    def __init__(
+        self,
+        api_key: str | None = None,
+        transport: httpx.BaseTransport | None = None,
+    ) -> None:
+        # `transport` exists so the retry and error paths can be exercised
+        # offline with httpx.MockTransport instead of against the live API.
+        self._transport = transport
         self.api_key = (
             api_key
             or get_settings().gemini_api_key
@@ -55,7 +62,7 @@ class GeminiProvider:
         Worth having rather than hardcoding: the free-tier lineup changes, and
         a wrong guess otherwise surfaces as an opaque 404.
         """
-        with httpx.Client(timeout=30.0) as client:
+        with httpx.Client(timeout=30.0, transport=self._transport) as client:
             response = client.get(
                 f"{BASE_URL}/models", headers={"x-goog-api-key": self.api_key}
             )
@@ -129,9 +136,32 @@ class GeminiProvider:
         delay = 2.0
         last_error = ""
 
-        with httpx.Client(timeout=TIMEOUT_SECONDS) as client:
+        with httpx.Client(timeout=TIMEOUT_SECONDS, transport=self._transport) as client:
             for attempt in range(MAX_RETRIES):
-                response = client.post(url, json=payload, headers=headers)
+                try:
+                    response = client.post(url, json=payload, headers=headers)
+                except httpx.TimeoutException as exc:
+                    # Slow models and flaky connections both land here. Retry,
+                    # then fail with something actionable rather than a traceback.
+                    last_error = f"request timed out after {TIMEOUT_SECONDS:.0f}s ({exc!r})"
+                    if attempt == MAX_RETRIES - 1:
+                        raise ProviderError(
+                            f"Gemini timed out {MAX_RETRIES} times. The model may be slow "
+                            "to respond; try a lighter one (a *-flash-lite) or raise "
+                            "TIMEOUT_SECONDS."
+                        ) from exc
+                    time.sleep(delay)
+                    delay *= 2
+                    continue
+                except httpx.TransportError as exc:
+                    last_error = f"transport error ({exc!r})"
+                    if attempt == MAX_RETRIES - 1:
+                        raise ProviderError(
+                            f"Could not reach Gemini after {MAX_RETRIES} attempts: {exc}"
+                        ) from exc
+                    time.sleep(delay)
+                    delay *= 2
+                    continue
 
                 if response.status_code == 200:
                     return response.json()
