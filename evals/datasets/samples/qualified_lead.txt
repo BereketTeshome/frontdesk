@@ -1,0 +1,16 @@
+Hi,
+
+We run a mid-sized haulage firm in Leeds with about 40 vehicles. Our customers
+currently phone us to ask where their consignments are, which eats up most of
+our office team's day.
+
+We'd like a web portal where customers log in, see live status of their jobs,
+and download PODs. It would need to pull from our TMS (we use Mandata) and
+probably from the telematics provider too.
+
+We've budgeted around 40k for this and would want to start in the new year.
+Is this the kind of thing you take on?
+
+Best,
+Daniel Okonkwo
+Operations Director, Pennine Freight
