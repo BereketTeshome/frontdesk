@@ -83,3 +83,67 @@ So the next piece of work is the dataset, not the agent:
 
 A set the agent scores 70-80% on is a useful instrument. A set it aces is
 decoration.
+
+## Harder set, first run — 2026-12-20
+
+22 cases on `gemini-3.5-flash-lite`. **13 passed, 9 failed.**
+
+| Metric | Value |
+| --- | --- |
+| intent accuracy | 0.864 |
+| qualified accuracy | 0.773 |
+| escalation recall | 0.750 |
+| over-escalation rate | 0.227 |
+| mean confidence when right | 0.934 |
+| mean confidence when wrong | **0.961** |
+
+Not a like-for-like comparison with the 12/12 baseline: the dataset got harder
+*and* the model changed (`gemini-3.8-flash` was heavily throttled, so this ran on
+flash-lite). Two variables moved, so this is not evidence the agent regressed.
+It is evidence the instrument now works.
+
+### Correction: confidence is not calibrated
+
+The first run suggested confidence tracked correctness. With enough failures to
+measure against, it does not. The agent is **more confident when it is wrong**
+(0.961) than when it is right (0.934). Three of its worst calls — `g012`, `g018`,
+`g020` — came back at 1.00.
+
+So nothing downstream may sort, filter, or auto-send on this field. It is a
+display value at best. Treating it as a gate would route the agent's most
+confident mistakes straight past review.
+
+### The dominant failure: `qualified` and `needs_human` collapse into one
+
+Seven of nine failures share a root cause. The agent reasons that because an
+enquiry needs a human, it must not be qualified. Its own words on `g009`:
+
+> "it triggers an escalation rule because the stated deadline ... is under the
+> four-week minimum, and therefore it is not qualified"
+
+The rules say no such thing. Same pattern on `g018` (a GBP 80-110k council tender,
+fully in scope, marked unqualified because tenders escalate) and `g013` (a 30k
+portal rejected because a 4k WordPress extra rode along with it).
+
+This is the exact distinction the schema was built to keep apart. The schema
+holds it; the prompt does not defend it.
+
+### A second failure worth naming: invented rules
+
+On `g017` the agent declined a 50k subcontract because "Northgate does not take
+on subcontracting, white-label, or agency-partnership work." The business profile
+says nothing of the kind. It did not misread a rule — it manufactured one, and
+reported 0.90 confidence while doing it.
+
+### Two failures are arguably bad labels, not bad answers
+
+`g006` (vendor pitch vs partnership) and `g020` (support request vs new project)
+are intent-only misses where the actual verdict was correct. Both labels are
+defensible either way. Worth revisiting before treating them as regressions.
+
+### Next
+
+1. Rewrite the prompt so `qualified` and `needs_human` are explicitly independent,
+   with a worked example of a qualified-but-escalated enquiry.
+2. Tell the agent that the rules listed are exhaustive — it may not infer new ones.
+3. Re-run the same 22 cases and diff. That diff is the point of having the harness.
