@@ -9,6 +9,7 @@ which vendor is behind this.
 from __future__ import annotations
 
 import os
+import threading
 import time
 from typing import Any
 
@@ -25,8 +26,35 @@ BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
 # for the retry path without tripping the limit on every run.
 SAFE_CONCURRENCY = 2
 
-MAX_RETRIES = 4
+# Concurrency alone does not bound the request *rate* — two fast workers can
+# still burst well past 10/min. This paces every request, retries included.
+MIN_REQUEST_INTERVAL = 6.5
+
+MAX_RETRIES = 5
 TIMEOUT_SECONDS = 120.0
+
+
+class _RateGate:
+    """Serializes request starts so they are at least `interval` apart.
+
+    Shared by every thread using one provider instance, because the quota is
+    per project, not per worker.
+    """
+
+    def __init__(self, interval: float) -> None:
+        self.interval = interval
+        self._lock = threading.Lock()
+        self._next_allowed = 0.0
+
+    def wait(self) -> None:
+        with self._lock:
+            now = time.monotonic()
+            sleep_for = max(0.0, self._next_allowed - now)
+            # Reserve this slot before releasing, so concurrent callers queue
+            # behind each other instead of all racing for the same instant.
+            self._next_allowed = max(now, self._next_allowed) + self.interval
+        if sleep_for:
+            time.sleep(sleep_for)
 
 
 class GeminiProvider:
@@ -42,6 +70,7 @@ class GeminiProvider:
         # `transport` exists so the retry and error paths can be exercised
         # offline with httpx.MockTransport instead of against the live API.
         self._transport = transport
+        self._gate = _RateGate(MIN_REQUEST_INTERVAL)
         self.api_key = (
             api_key
             or get_settings().gemini_api_key
@@ -138,6 +167,7 @@ class GeminiProvider:
 
         with httpx.Client(timeout=TIMEOUT_SECONDS, transport=self._transport) as client:
             for attempt in range(MAX_RETRIES):
+                self._gate.wait()
                 try:
                     response = client.post(url, json=payload, headers=headers)
                 except httpx.TimeoutException as exc:
@@ -179,10 +209,12 @@ class GeminiProvider:
                     if attempt == MAX_RETRIES - 1:
                         raise RateLimited(
                             "Gemini free-tier rate limit hit and retries exhausted. "
-                            "Lower --concurrency, or wait a minute.",
+                            "Lower --concurrency, or raise MIN_REQUEST_INTERVAL.",
                             retry_after=delay,
                         )
-                    time.sleep(delay)
+                    # Gemini usually says how long to wait; obey it when it does
+                    # rather than guessing with backoff.
+                    time.sleep(max(delay, _retry_delay_seconds(response)))
                     delay *= 2
                     continue
 
@@ -197,6 +229,22 @@ class GeminiProvider:
                 raise ProviderError(f"Gemini error {response.status_code}: {response.text}")
 
         raise ProviderError(f"Gemini unavailable after {MAX_RETRIES} attempts: {last_error}")
+
+
+def _retry_delay_seconds(response: httpx.Response) -> float:
+    """Seconds Gemini asked us to wait, from its RetryInfo detail. 0.0 if absent."""
+    try:
+        details = response.json().get("error", {}).get("details", [])
+    except ValueError:
+        return 0.0
+    for detail in details:
+        raw = detail.get("retryDelay") if isinstance(detail, dict) else None
+        if isinstance(raw, str) and raw.endswith("s"):
+            try:
+                return float(raw[:-1])
+            except ValueError:
+                continue
+    return 0.0
 
 
 def _main() -> None:

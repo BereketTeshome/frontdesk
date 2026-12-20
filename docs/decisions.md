@@ -114,3 +114,19 @@ retries timeouts and transport failures with backoff and reports them as
 because of this retry path. The HTTP behaviour is covered offline with
 `httpx.MockTransport`, so the retry, rate-limit, 404 and blocked-content paths
 are tested without touching the network.
+
+## 2026-12-20 — Concurrency is not a rate limit
+
+The first run of the 22-case set lost 8 cases to HTTP 429. `safe_concurrency: 2`
+bounds how many requests are *in flight*, which is not the same as how many
+start *per minute* — two fast workers finishing in 2s each will happily issue
+60 requests a minute against a 10/min quota.
+
+The provider now also paces request starts through a shared gate: every
+request, retries included, is at least `MIN_REQUEST_INTERVAL` apart, serialized
+across threads because the quota is per project rather than per worker. On 429
+it prefers the `retryDelay` Gemini returns in its RetryInfo detail over blind
+exponential backoff — the server knows the answer, so asking it beats guessing.
+
+Both limits live on the provider, next to `safe_concurrency`, because both are
+facts about the vendor rather than about the eval.

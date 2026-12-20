@@ -127,3 +127,69 @@ def test_missing_api_key_is_a_clear_error(monkeypatch):
     monkeypatch.setattr("app.providers.gemini.get_settings", lambda: type("S", (), {"gemini_api_key": ""})())
     with pytest.raises(ProviderError, match="aistudio.google.com"):
         GeminiProvider()
+
+
+# --- rate limiting -----------------------------------------------------
+
+
+def test_rate_gate_spaces_requests_without_sleeping_in_tests():
+    from app.providers.gemini import _RateGate
+
+    gate = _RateGate(interval=5.0)
+    slept: list[float] = []
+    import app.providers.gemini as mod
+
+    original = mod.time.sleep
+    mod.time.sleep = slept.append
+    try:
+        gate.wait()  # first call is free
+        gate.wait()  # second waits a full interval
+        gate.wait()  # third waits another
+    finally:
+        mod.time.sleep = original
+
+    # The first call takes the slot immediately and never sleeps, so only the two
+    # subsequent calls are recorded. Because sleep is stubbed, wall-clock time
+    # does not advance between calls, so each reserved slot sits one interval
+    # further out than the last: the waits are 1x and 2x the interval, not 1x
+    # twice. What matters is that consecutive slots are exactly one interval apart.
+    assert len(slept) == 2, slept
+    assert abs(slept[0] - 5.0) < 0.1, slept
+    assert abs((slept[1] - slept[0]) - 5.0) < 0.1, slept
+
+
+def test_rate_gate_slots_do_not_collide_across_threads():
+    from concurrent.futures import ThreadPoolExecutor
+
+    from app.providers.gemini import _RateGate
+
+    gate = _RateGate(interval=0.05)
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        starts = list(pool.map(lambda _: (gate.wait(), __import__("time").monotonic())[1], range(8)))
+
+    gaps = [b - a for a, b in zip(sorted(starts), sorted(starts)[1:])]
+    assert all(g > 0.03 for g in gaps), gaps
+
+
+def test_retry_delay_is_read_from_the_error_body():
+    from app.providers.gemini import _retry_delay_seconds
+
+    response = httpx.Response(
+        429,
+        json={
+            "error": {
+                "details": [
+                    {"@type": "type.googleapis.com/google.rpc.QuotaFailure"},
+                    {"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": "27s"},
+                ]
+            }
+        },
+    )
+    assert _retry_delay_seconds(response) == 27.0
+
+
+def test_retry_delay_absent_or_unparseable_is_zero():
+    from app.providers.gemini import _retry_delay_seconds
+
+    assert _retry_delay_seconds(httpx.Response(429, text="plain text")) == 0.0
+    assert _retry_delay_seconds(httpx.Response(429, json={"error": {}})) == 0.0
