@@ -12,7 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -91,7 +91,11 @@ def main() -> int:
         futures = {
             pool.submit(run_case, case, provider, model, args.effort): case for case in cases
         }
-        for future, case in futures.items():
+        # as_completed, not submission order: printing in order means one slow
+        # case hides the progress of every case behind it, which looks identical
+        # to the whole run being hung.
+        for future in as_completed(futures):
+            case = futures[future]
             try:
                 result, detail = future.result()
             except Exception as exc:  # noqa: BLE001 - a crashed case is a result too

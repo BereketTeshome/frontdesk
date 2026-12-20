@@ -17,3 +17,4 @@ out/
 
 # Eval artifacts
 evals/results/
+evals/run_v2.log

@@ -130,3 +130,13 @@ exponential backoff — the server knows the answer, so asking it beats guessing
 
 Both limits live on the provider, next to `safe_concurrency`, because both are
 facts about the vendor rather than about the eval.
+
+## 2026-12-20 — Print results as they finish, not in submission order
+
+The runner collected futures in a dict and iterated it in submission order, so
+it blocked on case 1 before printing case 2. When one case stalled in a retry
+loop, a run with twenty finished cases behind it looked exactly like a run that
+had hung on the first request — thirty minutes of silence with no way to tell
+which. `as_completed` fixes it: every case reports the moment it lands.
+
+A progress display that can be silent for two reasons is not a progress display.
