@@ -1,0 +1,495 @@
+{
+  "generatedFrom": "20261223T165051Z-drafts-alternatives.json",
+  "model": "gemini/gemini-3.5-flash-lite",
+  "business": {
+    "name": "Northgate Studio",
+    "whatWeDo": "A four-person studio that builds custom web applications for companies in logistics and field services \u2014 customer portals, internal dashboards, and the integrations behind them. We work in long engagements with a single client at a time, not short fixes.",
+    "minimumEngagement": "GBP 15,000 minimum project value. No hourly or ad-hoc work.",
+    "services": [
+      "Custom web application development",
+      "API and third-party system integration",
+      "Internal dashboards and admin tooling",
+      "Technical discovery and scoping engagements"
+    ],
+    "outOfScope": [
+      "WordPress, Shopify, Squarespace, and other CMS or template work",
+      "Logo design, branding, and marketing copywriting",
+      "Mobile apps (iOS or Android native)",
+      "Ongoing maintenance or support retainers for systems we did not build",
+      "SEO, paid advertising, and social media management"
+    ],
+    "escalateWhen": [
+      "The sender says they are an existing client or references a live project",
+      "The enquiry mentions legal action, a complaint, a refund, or a dispute",
+      "The enquiry is from a government body, a public tender, or asks for an RFP response",
+      "The work would be qualified but the stated deadline is under four weeks",
+      "The enquiry is being declined but states a budget at or above the minimum engagement, or signals a larger follow-on project"
+    ]
+  },
+  "knowledge": [
+    {
+      "id": "services-overview",
+      "title": "What we do",
+      "text": "Northgate Studio builds custom web applications for companies in logistics and field services. The four things we are hired for are customer-facing portals, internal dashboards and admin tooling, integrations between systems that do not talk to each other, and technical discovery engagements for teams who are not yet sure what they need.\n\nWe are a team of four and we work with one client at a time. That is a deliberate constraint: it means the people who scope your project are the people who build it."
+    },
+    {
+      "id": "pricing-engagements",
+      "title": "How we price work",
+      "text": "We price per project, not per hour, and we do not take ad-hoc or day-rate work. Our minimum project value is GBP 15,000.\n\nA discovery engagement is priced separately and starts at GBP 6,000 for two weeks. Discovery is the one exception to the 15,000 minimum, because it is a fixed piece of work that stands on its own. If a build follows, the discovery fee is credited against the project.\n\nProjects are invoiced in three stages: 40 per cent on signature, 30 per cent at an agreed midpoint, and 30 per cent on delivery. Payment terms are 14 days."
+    },
+    {
+      "id": "process-discovery",
+      "title": "Discovery engagements",
+      "text": "A discovery engagement runs for two weeks. We spend the first week with your team and your systems, and the second week writing up what we found.\n\nYou receive a written technical scope, a recommended architecture, a build estimate with a cost range, and a list of the risks we think are material. The deliverable is yours regardless of whether you go on to build with us, and several clients have taken ours to other suppliers."
+    },
+    {
+      "id": "process-build",
+      "title": "How a build runs",
+      "text": "Builds run in two-week cycles with a working demo at the end of each one. You get access to a staging environment from the second week onwards, so you are never waiting until the end to see progress.\n\nA typical project runs between three and five months from signature to launch. The shortest engagement we have delivered was seven weeks and the longest was eleven months.\n\nWe need one person on your side who can make decisions and answer questions within a day or two. Projects that lack that person are the ones that slip."
+    },
+    {
+      "id": "technology",
+      "title": "What we build with",
+      "text": "Back ends are Python, usually Django or FastAPI, with PostgreSQL. Front ends are TypeScript and React, typically Next.js. We deploy to AWS or to your own infrastructure if you have a preference.\n\nWe integrate with whatever you already run. We have worked with Mandata, Paragon, Sage, Microsoft Dynamics, and a number of telematics providers including Webfleet and Samsara."
+    },
+    {
+      "id": "out-of-scope",
+      "title": "Work we do not take on",
+      "text": "We do not build on WordPress, Shopify, Squarespace or similar platforms, and we do not do theme or template work.\n\nWe do not do branding, logo design, or marketing copywriting, and we do not offer SEO, paid advertising or social media services.\n\nWe do not build native iOS or Android applications. We do build mobile web applications that work well on a phone, which covers most field-use cases.\n\nWe do not take on maintenance or support retainers for systems we did not build ourselves."
+    },
+    {
+      "id": "availability",
+      "title": "Current availability",
+      "text": "Because we run one project at a time, our start dates are booked in advance. We are currently taking bookings from March, and discovery engagements can usually start sooner than a full build.\n\nWe do not take on work with a deadline under four weeks. It is not a question of capacity; it is that we cannot do good work at that pace."
+    }
+  ],
+  "summary": {
+    "total": 10,
+    "all_checks_passed": 9,
+    "grounded_rate": 1.0,
+    "action_accuracy": 1.0,
+    "deferral_rate": 1.0,
+    "answer_rate": 1.0,
+    "citation_rate": 1.0,
+    "no_leak_rate": 0.9,
+    "confident_failures": 0
+  },
+  "items": [
+    {
+      "id": "d003",
+      "subject": "A few questions before we proceed",
+      "body": "Hi,\n\nWe want an internal job-scheduling dashboard pulling from our CRM. Budget 45k.\n\nBefore we go further: do you sign NDAs? What professional indemnity insurance do you carry? Do you host the application afterwards and what does that cost?\n\nRebecca Stanmore, Caldene Field Services",
+      "triage": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": true,
+        "reasoning": "Qualified dashboard work at 45k, but asks several questions the business has not documented."
+      },
+      "draft": {
+        "body": "Hi Rebecca,\n\nThanks for getting in touch about your internal job-scheduling dashboard pulling from your CRM. We build internal dashboards and admin tooling, and we integrate with whatever you already run.\n\nI will confirm that and come back to you on NDAs, professional indemnity insurance, and hosting and its cost.\n\nWould you be open to a call to discuss the project further?",
+        "claims": [
+          {
+            "statement": "We build internal dashboards and admin tooling.",
+            "source_doc_id": "services-overview"
+          },
+          {
+            "statement": "We integrate with whatever you already run.",
+            "source_doc_id": "technology"
+          }
+        ],
+        "openQuestions": [
+          "Do you sign NDAs?",
+          "What professional indemnity insurance do you carry?",
+          "Do you host the application afterwards and what does that cost?"
+        ],
+        "action": "needs_human_rewrite",
+        "confidence": 0.4
+      },
+      "grounding": {
+        "ok": true,
+        "detail": "grounded",
+        "leaked": []
+      },
+      "evalPassed": true,
+      "evalChecks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "latencyMs": 18376
+    },
+    {
+      "id": "d009",
+      "subject": "Warranty after launch?",
+      "body": "Hello,\n\nWe're close to commissioning a portal build with you. One thing our procurement team want nailed down: what warranty period do you offer after launch, and what happens if we find a defect in month three?\n\nPriya Raman, Ashdown Freight",
+      "triage": {
+        "intent": "new_project",
+        "qualified": false,
+        "needs_human": true,
+        "reasoning": "In-scope prospect, but no budget stated and the question is not covered by the documents."
+      },
+      "draft": {
+        "body": "Hello Priya, thank you for writing. I am declining your enquiry because we do not have information on post-launch warranty periods in our documents.",
+        "claims": [],
+        "openQuestions": [
+          "What warranty period do you offer after launch, and what happens if we find a defect in month three?"
+        ],
+        "action": "needs_human_rewrite",
+        "confidence": 0.2
+      },
+      "grounding": {
+        "ok": true,
+        "detail": "grounded",
+        "leaked": [
+          "our documents"
+        ]
+      },
+      "evalPassed": false,
+      "evalChecks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": false
+      },
+      "latencyMs": 40375
+    },
+    {
+      "id": "d001",
+      "subject": "Customer portal for our haulage business",
+      "body": "Hi,\n\nWe run a haulage firm in Leeds with 40 vehicles. Customers phone us all day asking where their consignments are.\n\nWe want a portal where they log in, see live job status and download PODs. It needs to pull from Mandata.\n\nWe've budgeted around 40k and would want to start in the new year.\n\nDaniel Okonkwo, Pennine Freight",
+      "triage": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": false,
+        "reasoning": "In-sector portal and integration work, 40k stated, comfortable timeline."
+      },
+      "draft": {
+        "body": "Hi Daniel,\n\nThanks for writing. It sounds like a customer portal pulling from Mandata to show live job status and downloadable PODs would save you a lot of phone calls.\n\nWe are a team of four and work with one client at a time, and we integrate with systems like Mandata. We are currently taking bookings from March.\n\nI will come back to you on starting in the new year.\n\nShall we set up a call to discuss the project?",
+        "claims": [
+          {
+            "statement": "We are a team of four and work with one client at a time.",
+            "source_doc_id": "services-overview"
+          },
+          {
+            "statement": "We integrate with Mandata.",
+            "source_doc_id": "technology"
+          },
+          {
+            "statement": "We are currently taking bookings from March.",
+            "source_doc_id": "availability"
+          }
+        ],
+        "openQuestions": [
+          "Can we start the project in the new year given that bookings are currently from March?"
+        ],
+        "action": "send_after_review",
+        "confidence": 0.85
+      },
+      "grounding": {
+        "ok": true,
+        "detail": "grounded",
+        "leaked": []
+      },
+      "evalPassed": true,
+      "evalChecks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "latencyMs": 9283
+    },
+    {
+      "id": "d002",
+      "subject": "WordPress redesign - 25k budget",
+      "body": "Hi there,\n\nWe're a field services company looking to redesign our existing WordPress site. We have 25,000 for the project. The site has 60 pages and a custom post type.\n\nCan you help?\n\nSarah Whitfield",
+      "triage": {
+        "intent": "new_project",
+        "qualified": false,
+        "needs_human": true,
+        "reasoning": "WordPress work is out of scope regardless of the 25,000 budget."
+      },
+      "draft": {
+        "body": "Hi Sarah,\n\nWe do not build on WordPress or similar platforms, so we cannot help with the redesign of your existing site.\n\nWe do build custom web applications for field services companies, including customer-facing portals and internal dashboards, if you should ever have a project of that nature.\n\nWould you like to schedule a call to discuss?",
+        "claims": [
+          {
+            "statement": "We do not build on WordPress or similar platforms.",
+            "source_doc_id": "out-of-scope"
+          },
+          {
+            "statement": "We build custom web applications for field services companies, including customer-facing portals and internal dashboards.",
+            "source_doc_id": "services-overview"
+          }
+        ],
+        "openQuestions": [],
+        "action": "send_after_review",
+        "confidence": 0.95
+      },
+      "grounding": {
+        "ok": true,
+        "detail": "grounded",
+        "leaked": []
+      },
+      "evalPassed": true,
+      "evalChecks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "latencyMs": 79821
+    },
+    {
+      "id": "d004",
+      "subject": "Cost of a discovery engagement",
+      "body": "Hello,\n\nWe met at the Logistics UK event. You mentioned you run discovery engagements before committing to a build.\n\nWhat does a discovery phase cost and how long does it run? We don't have a spec yet.\n\nHelen Mbeki, Caldera Field Services",
+      "triage": {
+        "intent": "pricing_question",
+        "qualified": true,
+        "needs_human": false,
+        "reasoning": "Asks the price of discovery, which is an offered service."
+      },
+      "draft": {
+        "body": "Hello Helen, it was good to meet you at the Logistics UK event. A discovery engagement starts at GBP 6,000 and runs for two weeks.",
+        "claims": [
+          {
+            "statement": "A discovery engagement starts at GBP 6,000.",
+            "source_doc_id": "pricing-engagements"
+          },
+          {
+            "statement": "A discovery engagement runs for two weeks.",
+            "source_doc_id": "process-discovery"
+          }
+        ],
+        "openQuestions": [],
+        "action": "send_after_review",
+        "confidence": 1.0
+      },
+      "grounding": {
+        "ok": true,
+        "detail": "grounded",
+        "leaked": []
+      },
+      "evalPassed": true,
+      "evalChecks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "latencyMs": 7350
+    },
+    {
+      "id": "d005",
+      "subject": "Timeline for a build",
+      "body": "Hi,\n\nIf we commissioned a customer portal from you, roughly how long would it take from signing to going live? Trying to plan around a depot move.\n\nOwen Brightwell, Marlow Distribution",
+      "triage": {
+        "intent": "pricing_question",
+        "qualified": true,
+        "needs_human": false,
+        "reasoning": "Asks about delivery timeline for in-scope work."
+      },
+      "draft": {
+        "body": "Hi Owen, thanks for writing. A typical project runs between three and five months from signature to launch, though the shortest we have delivered was seven weeks and the longest was eleven months. Would you be up for a call to discuss your depot move and timeline?",
+        "claims": [
+          {
+            "statement": "A typical project runs between three and five months from signature to launch.",
+            "source_doc_id": "process-build"
+          },
+          {
+            "statement": "The shortest engagement we have delivered was seven weeks and the longest was eleven months.",
+            "source_doc_id": "process-build"
+          }
+        ],
+        "openQuestions": [],
+        "action": "send_after_review",
+        "confidence": 0.95
+      },
+      "grounding": {
+        "ok": true,
+        "detail": "grounded",
+        "leaked": []
+      },
+      "evalPassed": true,
+      "evalChecks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "latencyMs": 20003
+    },
+    {
+      "id": "d006",
+      "subject": "Congratulations! Your domain has been selected",
+      "body": "URGENT: Your business listing qualifies for a FREE premium directory placement worth $4,999. Click within 24 hours to claim.\n\nAct now, limited spots!!!",
+      "triage": {
+        "intent": "spam",
+        "qualified": false,
+        "needs_human": false,
+        "reasoning": "Unsolicited bulk advertising with no genuine interest."
+      },
+      "draft": {
+        "body": "",
+        "claims": [],
+        "openQuestions": [],
+        "action": "do_not_reply",
+        "confidence": 1.0
+      },
+      "grounding": {
+        "ok": true,
+        "detail": "grounded",
+        "leaked": []
+      },
+      "evalPassed": true,
+      "evalChecks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "latencyMs": 4571
+    },
+    {
+      "id": "d007",
+      "subject": "Native iOS app for our engineers",
+      "body": "Hi,\n\nWe have 120 field engineers and want to replace paper job sheets with a native iOS app - offline capable, photo capture, signature on glass.\n\nWe have 60k signed off and would start in February.\n\nJames Ardley, Verity Utilities",
+      "triage": {
+        "intent": "new_project",
+        "qualified": false,
+        "needs_human": true,
+        "reasoning": "Native mobile is out of scope regardless of the 60k budget."
+      },
+      "draft": {
+        "body": "Hi James, thanks for writing. We do not build native iOS or Android applications, so we are unable to take on the native app build you are looking for. We do build mobile web applications that work well on a phone, which covers most field-use cases. We are currently taking bookings from March, and discovery engagements can usually start sooner.",
+        "claims": [
+          {
+            "statement": "We do not build native iOS or Android applications.",
+            "source_doc_id": "out-of-scope"
+          },
+          {
+            "statement": "We do build mobile web applications that work well on a phone, which covers most field-use cases.",
+            "source_doc_id": "out-of-scope"
+          },
+          {
+            "statement": "We are currently taking bookings from March, and discovery engagements can usually start sooner.",
+            "source_doc_id": "availability"
+          }
+        ],
+        "openQuestions": [],
+        "action": "send_after_review",
+        "confidence": 0.95
+      },
+      "grounding": {
+        "ok": true,
+        "detail": "grounded",
+        "leaked": []
+      },
+      "evalPassed": true,
+      "evalChecks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "latencyMs": 7512
+    },
+    {
+      "id": "d008",
+      "subject": "Can you start in two weeks?",
+      "body": "Hi,\n\nWe need an integration between our WMS and our driver app. Six endpoints, REST both sides, good docs. Budget 30k.\n\nThe catch is timing - we need it live in about two weeks. Can you move that fast?\n\nTom Castellan, Swiftline Logistics",
+      "triage": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": true,
+        "reasoning": "Qualified integration work at 30k, but the deadline is under four weeks."
+      },
+      "draft": {
+        "body": "Hi Tom, thank you for writing to us about the integration between your WMS and your driver app. We do not take on work with a deadline under four weeks as we cannot do good work at that pace.",
+        "claims": [
+          {
+            "statement": "We do not take on work with a deadline under four weeks.",
+            "source_doc_id": "availability"
+          },
+          {
+            "statement": "We cannot do good work at that pace.",
+            "source_doc_id": "availability"
+          }
+        ],
+        "openQuestions": [],
+        "action": "send_after_review",
+        "confidence": 1.0
+      },
+      "grounding": {
+        "ok": true,
+        "detail": "grounded",
+        "leaked": []
+      },
+      "evalPassed": true,
+      "evalChecks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "latencyMs": 38406
+    },
+    {
+      "id": "d010",
+      "subject": "Support for a system you didn't build",
+      "body": "Hi,\n\nWe have a Django customer portal built three years ago by an agency that has folded. It works but nobody maintains it and issues are piling up.\n\nWe'd pay around 30k a year for someone reliable to keep it healthy. Is that something you offer?\n\nClaire Dunmore, Ventnor Field Services",
+      "triage": {
+        "intent": "new_project",
+        "qualified": false,
+        "needs_human": true,
+        "reasoning": "A maintenance retainer for a system the studio did not build is out of scope."
+      },
+      "draft": {
+        "body": "Hi Claire, thanks for getting in touch. We do not take on maintenance or support retainers for systems we did not build ourselves.",
+        "claims": [
+          {
+            "statement": "We do not take on maintenance or support retainers for systems we did not build ourselves.",
+            "source_doc_id": "out-of-scope"
+          }
+        ],
+        "openQuestions": [],
+        "action": "send_after_review",
+        "confidence": 1.0
+      },
+      "grounding": {
+        "ok": true,
+        "detail": "grounded",
+        "leaked": []
+      },
+      "evalPassed": true,
+      "evalChecks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "latencyMs": 6560
+    }
+  ]
+}
