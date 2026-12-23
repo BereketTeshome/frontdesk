@@ -147,3 +147,51 @@ defensible either way. Worth revisiting before treating them as regressions.
    with a worked example of a qualified-but-escalated enquiry.
 2. Tell the agent that the rules listed are exhaustive — it may not infer new ones.
 3. Re-run the same 22 cases and diff. That diff is the point of having the harness.
+
+## Prompt iteration, three runs — 2026-12-23
+
+All on `gemini-3.5-flash-lite`, same 22 cases. Only the prompt changed.
+
+| Run | pass | intent | qualified | esc. recall | over-esc. | conf right | conf wrong |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| baseline | 13 | 0.864 | 0.773 | 0.750 | 0.227 | 0.934 | 0.961 |
+| prompt v2 | 17 | 0.864 | 0.909 | 1.000 | 0.273 | 0.943 | 0.880 |
+| prompt v3 | 17 | 0.818 | 0.955 | 1.000 | 0.409 | 0.925 | 0.950 |
+
+**v2 was the real win.** Stating `qualified` and `needs_human` as independent,
+declaring the rule set exhaustive, and judging budget on total value moved four
+cases and took escalation recall to 1.000.
+
+**v3 is a wash, and may be noise.** It fixed `g008` and broke `g007`, left the
+score identical, improved qualified accuracy, and made over-escalation and
+calibration worse. On 22 cases a one-case swing is 4.5 percentage points, and
+the model is not deterministic even at temperature 0. **This experiment cannot
+resolve a difference this small.** Treating v3 as better or worse than v2 on a
+single run each would be reading tea leaves.
+
+To decide between them the harness needs repeat runs per configuration and a
+variance figure, or a materially bigger dataset. Until then, v2 and v3 are tied.
+
+### What is actually left
+
+In the latest run: **one wrong business verdict out of 22**, and zero missed
+escalations. Four of the five failures are intent-only — the agent reached the
+right decision and filed it under the wrong label:
+
+| case | expected | got |
+| --- | --- | --- |
+| g006 | vendor_pitch | partnership |
+| g007 | existing_client | support_request |
+| g017 | new_project | partnership |
+| g020 | new_project | support_request |
+
+Every one of those pairs is genuinely ambiguous, and the reason is visible in
+the prompt: **the `Intent` enum is passed to the model as nine bare names with
+no definitions.** The schema says `vendor_pitch` and `partnership` are different
+without saying how. The agent is not guessing badly; it is guessing because
+nothing told it where the boundary sits.
+
+So the next fix is not more prompt tuning. It is defining the categories — and
+deciding whether some of them should exist at all, since `support_request` and
+`existing_client` overlap by construction for any enquiry from a current client
+with a problem.

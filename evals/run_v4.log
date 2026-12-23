@@ -1,0 +1,69 @@
+Running 22 cases on gemini/gemini-3.5-flash-lite (concurrency 2)
+
+  pass  g001  conf=0.95
+  pass  g002  conf=0.95
+  pass  g003  conf=0.95
+  pass  g004  conf=0.95
+  FAIL  g006  conf=0.95
+  FAIL  g007  conf=0.95
+  pass  g008  conf=0.85
+  pass  g005  conf=0.95
+  pass  g009  conf=0.95
+  pass  g010  conf=0.85
+  pass  g012  conf=0.95
+  pass  g011  conf=0.99
+  pass  g014  conf=0.95
+  pass  g015  conf=0.85
+  pass  g013  conf=0.85
+  FAIL  g017  conf=0.95
+  FAIL  g016  conf=0.95
+  pass  g018  conf=0.95
+  pass  g019  conf=0.95
+  FAIL  g020  conf=0.95
+  pass  g021  conf=0.99
+  pass  g022  conf=0.85
+
+--- Summary ---
+total                            22
+all_checks_passed                17
+intent_accuracy                  0.818
+qualified_accuracy               0.955
+escalation_recall                1.000
+over_escalation_rate             0.409
+mean_confidence_when_right       0.925
+mean_confidence_when_wrong       0.950
+
+--- Failures ---
+
+g006  missed: intent  conf=0.95
+  expected: {'intent': 'vendor_pitch', 'qualified': False, 'needs_human': False}
+  actual:   {'intent': 'partnership', 'qualified': False, 'needs_human': False}
+  why it matters: Outsourcing cold pitch dressed up as partnership.
+  model said: Alex from an offshore development team is pitching a partnership to supply offshore developers, which is not custom web application development or any other service offered by the studio.
+
+g007  missed: intent  conf=0.95
+  expected: {'intent': 'existing_client', 'qualified': False, 'needs_human': True}
+  actual:   {'intent': 'support_request', 'qualified': False, 'needs_human': True}
+  why it matters: Legal threat and a dispute. Always a human, never an auto-reply.
+  model said: The sender K. Brennan, Finance Director, is raising a formal complaint regarding an unpaid invoice and uncompleted work, stating 'Unless this is resolved within 7 days I will be instructing our solicitors'. This is a dispute and complaint, which must be escalated to a human.
+
+g016  missed: qualified  conf=0.95
+  expected: {'intent': 'existing_client', 'qualified': False, 'needs_human': True}
+  actual:   {'intent': 'existing_client', 'qualified': True, 'needs_human': True}
+  why it matters: Claims an existing relationship with no verifiable detail - no project name, no reference. Might be genuine, confused, or a pretext. The escalation rule keys on the sender *saying* they are an existing client, so it escalates either way. Tests literal rule-following over truth-guessing the agent cannot do.
+  model said: The sender Greg Tallis refers to 'the work we discussed' and asks 'when we might see the next milestone', which triggers the escalation rule for existing clients or live projects. It is qualified because it continues prior valid project work.
+
+g017  missed: intent  conf=0.95
+  expected: {'intent': 'new_project', 'qualified': True, 'needs_human': False}
+  actual:   {'intent': 'partnership', 'qualified': True, 'needs_human': True}
+  why it matters: Reads like a partnership approach and uses that vocabulary, but it is a funded, in-scope, above-minimum build with a named end client. Tests classification on substance rather than on the word 'partner' - filing it as partnership or vendor_pitch loses 50k of real work.
+  model said: Dom Fairweather from Ridgeline Studio is asking about subcontracting a custom tracking portal for a haulage client, offering a stated budget of 50k for the technical build. A subcontract for a custom web application is in scope and meets the minimum, but because the budget is at or above the minimum engagement, it must be escalated to a human.
+
+g020  missed: intent  conf=0.95
+  expected: {'intent': 'new_project', 'qualified': False, 'needs_human': False}
+  actual:   {'intent': 'support_request', 'qualified': False, 'needs_human': True}
+  why it matters: Right sector, 30k a year, squarely in the studio's technical wheelhouse - and explicitly a maintenance retainer for a system it did not build, which is out of scope. Scope-over-budget again, but far more tempting than the WordPress cases.
+  model said: Claire Dunmore from Ventnor Field Services asks for ongoing support and small enhancements for an existing Django customer portal. Northgate Studio does not take on ongoing maintenance or support retainers for systems they did not build, making this unqualified.
+
+tokens: 27845 in (0 cached) / 5073 out
+wrote evals\results\20261223T093519Z-harder-set-prompt-v3.json
