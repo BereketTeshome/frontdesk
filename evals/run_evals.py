@@ -27,7 +27,8 @@ from app.schemas import Enquiry  # noqa: E402
 
 from scorers import CaseResult, score_case, summarize  # noqa: E402
 
-DATASET = Path(__file__).parent / "datasets" / "enquiries.golden.jsonl"
+DATASETS_DIR = Path(__file__).parent / "datasets"
+DEFAULT_DATASET = DATASETS_DIR / "enquiries.golden.jsonl"
 RESULTS_DIR = Path(__file__).parent / "results"
 
 
@@ -59,6 +60,12 @@ def run_case(case: dict, provider, model: str | None, effort: str | None) -> tup
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run the Frontdesk classification eval.")
+    parser.add_argument(
+        "--dataset",
+        type=Path,
+        default=DEFAULT_DATASET,
+        help="JSONL case file. Use the holdout set to get an untuned number.",
+    )
     parser.add_argument("--provider", default=None, choices=available())
     parser.add_argument("--model", default=None)
     parser.add_argument("--effort", default=None, choices=["low", "medium", "high", "xhigh", "max"])
@@ -77,9 +84,9 @@ def main() -> int:
     concurrency = args.concurrency or provider.safe_concurrency
     model = args.model or get_settings().frontdesk_model or provider.default_model
 
-    cases = load_cases(DATASET)
+    cases = load_cases(args.dataset)
     print(
-        f"Running {len(cases)} cases on {provider.name}/{model} "
+        f"Running {len(cases)} cases from {args.dataset.name} on {provider.name}/{model} "
         f"(concurrency {concurrency})\n"
     )
 
@@ -136,7 +143,7 @@ def main() -> int:
 
     RESULTS_DIR.mkdir(exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    label = args.label or f"{provider.name}-{model}"
+    label = args.label or f"{args.dataset.stem}-{provider.name}-{model}"
     safe_label = "".join(c if c.isalnum() or c in "-_." else "-" for c in label)
     out_path = RESULTS_DIR / f"{stamp}-{safe_label}.json"
     out_path.write_text(
@@ -144,6 +151,7 @@ def main() -> int:
             {
                 "label": label,
                 "run_at": stamp,
+                "dataset": args.dataset.name,
                 "provider": provider.name,
                 "model": model,
                 "effort": args.effort,

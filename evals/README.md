@@ -42,3 +42,39 @@ Exit code is non-zero if any case fails, so this can gate a deploy.
 Add a line to the JSONL. Every case needs `expected` and a `notes` field
 explaining what it's probing. The set is meant to grow from real failures —
 when the agent gets something wrong in the demo, that enquiry becomes a case.
+
+## The holdout set
+
+`datasets/enquiries.holdout.jsonl` — 15 cases, scored once.
+
+The golden set can no longer measure the agent. Four prompt changes were written
+against its failures, so a score on it reports how well the prompt was fitted to
+22 known cases. The holdout exists to produce one number that was not tuned
+toward.
+
+Rules for it:
+
+- **Labels are committed before the first run.** Check the git history: the
+  dataset commit precedes the result commit. A label revised after seeing the
+  output is not a holdout, it is a second training set.
+- **Score once.** Repeated runs with fixes in between make it a training set by
+  increments, however principled each fix seems.
+- **A failure here is information, not a defect to patch.** The correct response
+  is to understand the gap and decide whether it matters — not to rewrite the
+  prompt until it passes.
+
+What it probes, deliberately chosen as ground the prompt does not cover:
+boundary values (a deadline of exactly four weeks, a budget of exactly the
+minimum), surface wording that contradicts substance in both directions, a
+budget in dollars, a budget range straddling the minimum, a referral that names
+a past client, an out-of-office auto-reply, a recruiter selling a service, and
+an existing client proposing genuinely new work.
+
+```bash
+python run_evals.py --dataset datasets/enquiries.holdout.jsonl --label holdout-1
+```
+
+**Known limitation.** These cases were written by the same author as the prompt,
+which is a weaker guarantee than a blind set. The strongest version is real
+enquiries labelled by the business owner. Treat the number as indicative, not
+as an accuracy claim.
