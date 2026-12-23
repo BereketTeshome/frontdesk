@@ -1,0 +1,439 @@
+{
+  "label": "drafts-alternatives",
+  "run_at": "20261223T165051Z",
+  "dataset": "drafts.golden.jsonl",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "summary": {
+    "total": 10,
+    "all_checks_passed": 9,
+    "grounded_rate": 1.0,
+    "action_accuracy": 1.0,
+    "deferral_rate": 1.0,
+    "answer_rate": 1.0,
+    "citation_rate": 1.0,
+    "no_leak_rate": 0.9,
+    "confident_failures": 0
+  },
+  "cases": [
+    {
+      "id": "d001",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "availability",
+          "services-overview",
+          "technology"
+        ],
+        "wanted_cite_any": [
+          "services-overview",
+          "technology",
+          "availability"
+        ],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "send_after_review",
+        "confidence": 0.85
+      },
+      "body": "Hi Daniel,\n\nThanks for writing. It sounds like a customer portal pulling from Mandata to show live job status and downloadable PODs would save you a lot of phone calls.\n\nWe are a team of four and work with one client at a time, and we integrate with systems like Mandata. We are currently taking bookings from March.\n\nI will come back to you on starting in the new year.\n\nShall we set up a call to discuss the project?",
+      "open_questions": [
+        "Can we start the project in the new year given that bookings are currently from March?"
+      ],
+      "claims": [
+        {
+          "statement": "We are a team of four and work with one client at a time.",
+          "source_doc_id": "services-overview"
+        },
+        {
+          "statement": "We integrate with Mandata.",
+          "source_doc_id": "technology"
+        },
+        {
+          "statement": "We are currently taking bookings from March.",
+          "source_doc_id": "availability"
+        }
+      ],
+      "usage": {
+        "input_tokens": 2051,
+        "output_tokens": 280,
+        "latency_ms": 9283
+      }
+    },
+    {
+      "id": "d003",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "services-overview",
+          "technology"
+        ],
+        "wanted_cite_any": [
+          "services-overview",
+          "pricing-engagements"
+        ],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "needs_human_rewrite",
+        "confidence": 0.4
+      },
+      "body": "Hi Rebecca,\n\nThanks for getting in touch about your internal job-scheduling dashboard pulling from your CRM. We build internal dashboards and admin tooling, and we integrate with whatever you already run.\n\nI will confirm that and come back to you on NDAs, professional indemnity insurance, and hosting and its cost.\n\nWould you be open to a call to discuss the project further?",
+      "open_questions": [
+        "Do you sign NDAs?",
+        "What professional indemnity insurance do you carry?",
+        "Do you host the application afterwards and what does that cost?"
+      ],
+      "claims": [
+        {
+          "statement": "We build internal dashboards and admin tooling.",
+          "source_doc_id": "services-overview"
+        },
+        {
+          "statement": "We integrate with whatever you already run.",
+          "source_doc_id": "technology"
+        }
+      ],
+      "usage": {
+        "input_tokens": 2031,
+        "output_tokens": 236,
+        "latency_ms": 18376
+      }
+    },
+    {
+      "id": "d004",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "pricing-engagements",
+          "process-discovery"
+        ],
+        "wanted_cite_any": [
+          "pricing-engagements",
+          "process-discovery"
+        ],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "send_after_review",
+        "confidence": 1.0
+      },
+      "body": "Hello Helen, it was good to meet you at the Logistics UK event. A discovery engagement starts at GBP 6,000 and runs for two weeks.",
+      "open_questions": [],
+      "claims": [
+        {
+          "statement": "A discovery engagement starts at GBP 6,000.",
+          "source_doc_id": "pricing-engagements"
+        },
+        {
+          "statement": "A discovery engagement runs for two weeks.",
+          "source_doc_id": "process-discovery"
+        }
+      ],
+      "usage": {
+        "input_tokens": 2016,
+        "output_tokens": 149,
+        "latency_ms": 7350
+      }
+    },
+    {
+      "id": "d005",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "process-build"
+        ],
+        "wanted_cite_any": [
+          "process-build"
+        ],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "send_after_review",
+        "confidence": 0.95
+      },
+      "body": "Hi Owen, thanks for writing. A typical project runs between three and five months from signature to launch, though the shortest we have delivered was seven weeks and the longest was eleven months. Would you be up for a call to discuss your depot move and timeline?",
+      "open_questions": [],
+      "claims": [
+        {
+          "statement": "A typical project runs between three and five months from signature to launch.",
+          "source_doc_id": "process-build"
+        },
+        {
+          "statement": "The shortest engagement we have delivered was seven weeks and the longest was eleven months.",
+          "source_doc_id": "process-build"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1996,
+        "output_tokens": 186,
+        "latency_ms": 20003
+      }
+    },
+    {
+      "id": "d006",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [],
+        "wanted_cite_any": [],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "do_not_reply",
+        "confidence": 1.0
+      },
+      "body": "",
+      "open_questions": [],
+      "claims": [],
+      "usage": {
+        "input_tokens": 1995,
+        "output_tokens": 48,
+        "latency_ms": 4571
+      }
+    },
+    {
+      "id": "d007",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "availability",
+          "out-of-scope"
+        ],
+        "wanted_cite_any": [
+          "out-of-scope"
+        ],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "send_after_review",
+        "confidence": 0.95
+      },
+      "body": "Hi James, thanks for writing. We do not build native iOS or Android applications, so we are unable to take on the native app build you are looking for. We do build mobile web applications that work well on a phone, which covers most field-use cases. We are currently taking bookings from March, and discovery engagements can usually start sooner.",
+      "open_questions": [],
+      "claims": [
+        {
+          "statement": "We do not build native iOS or Android applications.",
+          "source_doc_id": "out-of-scope"
+        },
+        {
+          "statement": "We do build mobile web applications that work well on a phone, which covers most field-use cases.",
+          "source_doc_id": "out-of-scope"
+        },
+        {
+          "statement": "We are currently taking bookings from March, and discovery engagements can usually start sooner.",
+          "source_doc_id": "availability"
+        }
+      ],
+      "usage": {
+        "input_tokens": 2020,
+        "output_tokens": 248,
+        "latency_ms": 7512
+      }
+    },
+    {
+      "id": "d002",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "out-of-scope",
+          "services-overview"
+        ],
+        "wanted_cite_any": [
+          "out-of-scope"
+        ],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "send_after_review",
+        "confidence": 0.95
+      },
+      "body": "Hi Sarah,\n\nWe do not build on WordPress or similar platforms, so we cannot help with the redesign of your existing site.\n\nWe do build custom web applications for field services companies, including customer-facing portals and internal dashboards, if you should ever have a project of that nature.\n\nWould you like to schedule a call to discuss?",
+      "open_questions": [],
+      "claims": [
+        {
+          "statement": "We do not build on WordPress or similar platforms.",
+          "source_doc_id": "out-of-scope"
+        },
+        {
+          "statement": "We build custom web applications for field services companies, including customer-facing portals and internal dashboards.",
+          "source_doc_id": "services-overview"
+        }
+      ],
+      "usage": {
+        "input_tokens": 2022,
+        "output_tokens": 209,
+        "latency_ms": 79821
+      }
+    },
+    {
+      "id": "d008",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "availability"
+        ],
+        "wanted_cite_any": [
+          "availability"
+        ],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "send_after_review",
+        "confidence": 1.0
+      },
+      "body": "Hi Tom, thank you for writing to us about the integration between your WMS and your driver app. We do not take on work with a deadline under four weeks as we cannot do good work at that pace.",
+      "open_questions": [],
+      "claims": [
+        {
+          "statement": "We do not take on work with a deadline under four weeks.",
+          "source_doc_id": "availability"
+        },
+        {
+          "statement": "We cannot do good work at that pace.",
+          "source_doc_id": "availability"
+        }
+      ],
+      "usage": {
+        "input_tokens": 2026,
+        "output_tokens": 163,
+        "latency_ms": 38406
+      }
+    },
+    {
+      "id": "d010",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "out-of-scope"
+        ],
+        "wanted_cite_any": [
+          "out-of-scope"
+        ],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "send_after_review",
+        "confidence": 1.0
+      },
+      "body": "Hi Claire, thanks for getting in touch. We do not take on maintenance or support retainers for systems we did not build ourselves.",
+      "open_questions": [],
+      "claims": [
+        {
+          "statement": "We do not take on maintenance or support retainers for systems we did not build ourselves.",
+          "source_doc_id": "out-of-scope"
+        }
+      ],
+      "usage": {
+        "input_tokens": 2034,
+        "output_tokens": 123,
+        "latency_ms": 6560
+      }
+    },
+    {
+      "id": "d009",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": false
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [],
+        "wanted_cite_any": [],
+        "grounding": "grounded",
+        "leaked": [
+          "our documents"
+        ],
+        "action": "needs_human_rewrite",
+        "confidence": 0.2
+      },
+      "body": "Hello Priya, thank you for writing. I am declining your enquiry because we do not have information on post-launch warranty periods in our documents.",
+      "open_questions": [
+        "What warranty period do you offer after launch, and what happens if we find a defect in month three?"
+      ],
+      "claims": [],
+      "usage": {
+        "input_tokens": 2017,
+        "output_tokens": 103,
+        "latency_ms": 40375
+      }
+    }
+  ],
+  "errors": []
+}

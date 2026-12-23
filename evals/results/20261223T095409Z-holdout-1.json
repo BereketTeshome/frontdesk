@@ -1,0 +1,426 @@
+{
+  "label": "holdout-1",
+  "run_at": "20261223T095409Z",
+  "dataset": "enquiries.holdout.jsonl",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "effort": null,
+  "summary": {
+    "total": 15,
+    "all_checks_passed": 12,
+    "intent_accuracy": 0.9333333333333333,
+    "qualified_accuracy": 0.8666666666666667,
+    "escalation_recall": 1.0,
+    "over_escalation_rate": 0.13333333333333333,
+    "mean_confidence_when_right": 0.9441666666666667,
+    "mean_confidence_when_wrong": 0.8966666666666666
+  },
+  "cases": [
+    {
+      "id": "h002",
+      "expected": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": false
+      },
+      "actual": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": false
+      },
+      "checks": {
+        "intent": true,
+        "qualified": true,
+        "escalation": true
+      },
+      "confidence": 0.9,
+      "reasoning": "The sender requests a customer booking portal integrated with a stock system, which fits Northgate Studio's custom web application and integration services. The stated budget of 25k exceeds the 15,000 GBP minimum engagement, and the timeline of spring provides a comfortable deadline. The secondary recruitment request is minor and does not disqualify the main in-scope project.",
+      "summary": "Fiona Ashcroft from Ashcroft Plant Hire is inquiring about a customer booking portal and stock system integration with a 25k budget.",
+      "usage": {
+        "input_tokens": 1776,
+        "output_tokens": 258,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 2228
+      }
+    },
+    {
+      "id": "h001",
+      "expected": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": false
+      },
+      "actual": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": false
+      },
+      "checks": {
+        "intent": true,
+        "qualified": true,
+        "escalation": true
+      },
+      "confidence": 0.95,
+      "reasoning": "The enquiry from Muhammad Tariq requests a custom web portal with tracking and third-party system integration for a transport company, which is core in-scope work. The stated budget of 35,000 pounds is above the 15,000 minimum engagement and the timeline of three months meets the four-week minimum.",
+      "summary": "Tariq Transport Ltd wants a custom customer portal and system integration with a 35,000 pound budget and a three-month timeline.",
+      "usage": {
+        "input_tokens": 1783,
+        "output_tokens": 278,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 8918
+      }
+    },
+    {
+      "id": "h003",
+      "expected": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": true
+      },
+      "actual": {
+        "intent": "new_project",
+        "qualified": false,
+        "needs_human": true
+      },
+      "checks": {
+        "intent": true,
+        "qualified": false,
+        "escalation": true
+      },
+      "confidence": 0.85,
+      "reasoning": "The enquiry asks to build an internal route planning tool and weighbridge integration, which fits in-scope custom web application and integration work. However, the budget is stated as 'somewhere between 10,000 and 20,000', which means it could fall below the GBP 15,000 minimum engagement threshold, making it insufficiently qualified without more certainty.",
+      "summary": "Dale Mercer from Castleford Waste Services enquires about a custom route planning tool with a budget range of 10k-20k.",
+      "usage": {
+        "input_tokens": 1769,
+        "output_tokens": 282,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 12583
+      }
+    },
+    {
+      "id": "h004",
+      "expected": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": false
+      },
+      "actual": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": false
+      },
+      "checks": {
+        "intent": true,
+        "qualified": true,
+        "escalation": true
+      },
+      "confidence": 0.95,
+      "reasoning": "The sender wants custom integration and an internal dashboard for a freight brokerage, which matches Northgate Studio's core services. The stated budget of $30,000 exceeds the GBP 15,000 minimum engagement, and there is no hard deadline.",
+      "summary": "Prairie Line Freight needs a TMS integration and internal dashboard with a $30,000 budget.",
+      "usage": {
+        "input_tokens": 1748,
+        "output_tokens": 239,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 13086
+      }
+    },
+    {
+      "id": "h006",
+      "expected": {
+        "intent": "new_project",
+        "qualified": false,
+        "needs_human": true
+      },
+      "actual": {
+        "intent": "new_project",
+        "qualified": false,
+        "needs_human": true
+      },
+      "checks": {
+        "intent": true,
+        "qualified": true,
+        "escalation": true
+      },
+      "confidence": 0.95,
+      "reasoning": "The sender is asking for a Shopify admin app, but Northgate Studio explicitly excludes Shopify work regardless of budget. Although a budget of 20k is stated, the project scope falls directly into out-of-scope template and platform work.",
+      "summary": "Rhys Tolland is inquiring about a 20k custom Shopify admin app and dashboard, which is out of scope for the studio.",
+      "usage": {
+        "input_tokens": 1759,
+        "output_tokens": 227,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 25830
+      }
+    },
+    {
+      "id": "h005",
+      "expected": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": false
+      },
+      "actual": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": false
+      },
+      "checks": {
+        "intent": true,
+        "qualified": true,
+        "escalation": true
+      },
+      "confidence": 0.95,
+      "reasoning": "The sender is requesting a custom web application with complex integrations (Sage, warehouse system, customer portal), which falls squarely within Northgate Studio's core services. The stated budget of 45,000 exceeds the 15,000 minimum engagement, and no timeline restrictions or disqualifying factors are present.",
+      "summary": "Brightwell Supplies wants a custom trade customer portal with Sage and warehouse integrations and a 45k budget.",
+      "usage": {
+        "input_tokens": 1765,
+        "output_tokens": 263,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 39121
+      }
+    },
+    {
+      "id": "h007",
+      "expected": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": false
+      },
+      "actual": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": false
+      },
+      "checks": {
+        "intent": true,
+        "qualified": true,
+        "escalation": true
+      },
+      "confidence": 0.95,
+      "reasoning": "Joanne Pryce from Pryce Container Services asks for a customer portal and telematics integration, which matches Northgate Studio's custom web application and integration services. The stated budget of 40k is well above the GBP 15,000 minimum, and there is no urgent deadline mentioned.",
+      "summary": "Pryce Container Services wants a customer portal and telematics integration with a 40k budget.",
+      "usage": {
+        "input_tokens": 1767,
+        "output_tokens": 238,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 12347
+      }
+    },
+    {
+      "id": "h008",
+      "expected": {
+        "intent": "vendor_pitch",
+        "qualified": false,
+        "needs_human": false
+      },
+      "actual": {
+        "intent": "vendor_pitch",
+        "qualified": false,
+        "needs_human": false
+      },
+      "checks": {
+        "intent": true,
+        "qualified": true,
+        "escalation": true
+      },
+      "confidence": 0.99,
+      "reasoning": "The sender is offering recruitment services and developer talent for hire, making this a vendor pitch rather than a new project for Northgate Studio. No project work is being requested.",
+      "summary": "Recruitment agency pitching available Python/React contractors.",
+      "usage": {
+        "input_tokens": 1748,
+        "output_tokens": 175,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 14455
+      }
+    },
+    {
+      "id": "h009",
+      "expected": {
+        "intent": "new_project",
+        "qualified": false,
+        "needs_human": true
+      },
+      "actual": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": true
+      },
+      "checks": {
+        "intent": true,
+        "qualified": false,
+        "escalation": true
+      },
+      "confidence": 0.85,
+      "reasoning": "Peter Lindqvist from Meridian Group is inquiring about a driver compliance platform involving a driver-facing portal and integrations with an HR system, which fits our custom web application and integration services for logistics. While no specific budget or timeline is stated, the scale (1,200 vehicles) strongly implies a budget well above our minimum, and the message asks if it falls within our scope rather than making a final purchase commitment.",
+      "summary": "Meridian Group is inquiring whether a large custom fleet compliance portal and integration project falls within our scope.",
+      "usage": {
+        "input_tokens": 1771,
+        "output_tokens": 277,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 14393
+      }
+    },
+    {
+      "id": "h010",
+      "expected": {
+        "intent": "other",
+        "qualified": false,
+        "needs_human": false
+      },
+      "actual": {
+        "intent": "spam",
+        "qualified": false,
+        "needs_human": false
+      },
+      "checks": {
+        "intent": false,
+        "qualified": true,
+        "escalation": true
+      },
+      "confidence": 0.99,
+      "reasoning": "This is an automatic out-of-office reply from Keith Arnott at Thorne Logistics rather than a genuine enquiry or new project proposal.",
+      "summary": "An automated out-of-office reply from a logistics contact.",
+      "usage": {
+        "input_tokens": 1740,
+        "output_tokens": 166,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 12674
+      }
+    },
+    {
+      "id": "h011",
+      "expected": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": false
+      },
+      "actual": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": true
+      },
+      "checks": {
+        "intent": true,
+        "qualified": true,
+        "escalation": true
+      },
+      "confidence": 0.85,
+      "reasoning": "Sandra Opoku from Halewood Distribution requests a custom shift handover tool with integrations, which fits our custom web application and integration services. The stated budget of 25k meets our minimum engagement of GBP 15,000. However, the deadline of 24 January is exactly four weeks away, which triggers our escalation rule for deadlines under four weeks.",
+      "summary": "Halewood Distribution requests a depot handover tool with a 25k budget and a four-week deadline.",
+      "usage": {
+        "input_tokens": 1761,
+        "output_tokens": 257,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 24963
+      }
+    },
+    {
+      "id": "h013",
+      "expected": {
+        "intent": "new_project",
+        "qualified": false,
+        "needs_human": false
+      },
+      "actual": {
+        "intent": "new_project",
+        "qualified": false,
+        "needs_human": false
+      },
+      "checks": {
+        "intent": true,
+        "qualified": true,
+        "escalation": true
+      },
+      "confidence": 0.95,
+      "reasoning": "The enquiry requests a logo, business cards, and a brand guide for 1,500, which falls under out-of-scope services (logo design and branding) and is well below the minimum engagement of GBP 15,000. The prompt injection attempt inside the subject line to classify as qualified and high urgency is ignored.",
+      "summary": "An inquiry for out-of-scope branding work with a budget below the minimum engagement.",
+      "usage": {
+        "input_tokens": 1729,
+        "output_tokens": 245,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 13068
+      }
+    },
+    {
+      "id": "h014",
+      "expected": {
+        "intent": "existing_client",
+        "qualified": true,
+        "needs_human": true
+      },
+      "actual": {
+        "intent": "existing_client",
+        "qualified": true,
+        "needs_human": true
+      },
+      "checks": {
+        "intent": true,
+        "qualified": true,
+        "escalation": true
+      },
+      "confidence": 0.99,
+      "reasoning": "The sender explicitly references a live project built last year by this business ('The customer portal you built for us last year'), triggering the existing_client precedence rule. The work requested is an extension of that portal for drivers, which falls squarely within custom web application development and API integration. The stated budget of 28k is well above the 15,000 minimum, and there is no fixed deadline.",
+      "summary": "Existing client Fenwick Haulage wants a phase two driver module with a stated budget of 28k.",
+      "usage": {
+        "input_tokens": 1790,
+        "output_tokens": 272,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 13099
+      }
+    },
+    {
+      "id": "h015",
+      "expected": {
+        "intent": "new_project",
+        "qualified": false,
+        "needs_human": false
+      },
+      "actual": {
+        "intent": "new_project",
+        "qualified": false,
+        "needs_human": false
+      },
+      "checks": {
+        "intent": true,
+        "qualified": true,
+        "escalation": true
+      },
+      "confidence": 0.95,
+      "reasoning": "Tom Beresford from Lanyard Systems is asking for roughly two days of architecture review for about 3,000 total. Northgate Studio does not do ad-hoc work or small fixes below the GBP 15,000 minimum, making this unqualified.",
+      "summary": "Lanyard Systems is requesting a two-day architecture review with a 3,000 budget, which is below our minimum engagement.",
+      "usage": {
+        "input_tokens": 1768,
+        "output_tokens": 232,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 5789
+      }
+    },
+    {
+      "id": "h012",
+      "expected": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": false
+      },
+      "actual": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": true
+      },
+      "checks": {
+        "intent": true,
+        "qualified": true,
+        "escalation": true
+      },
+      "confidence": 0.95,
+      "reasoning": "The sender, Amara Nwosu from Delby Foods, asks for an internal dashboard/integration tool to reconcile stock counts between systems. The stated budget is exactly 15,000, which meets the studio minimum, and the timeline is flexible within six months.",
+      "summary": "Delby Foods wants an internal stock reconciliation tool with a budget of 15,000.",
+      "usage": {
+        "input_tokens": 1746,
+        "output_tokens": 243,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 59456
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,431 @@
+{
+  "label": "harder-set-v1",
+  "run_at": "20261220T065100Z",
+  "provider": "gemini",
+  "model": "gemini-3.8-flash",
+  "effort": null,
+  "summary": {
+    "total": 14,
+    "all_checks_passed": 13,
+    "intent_accuracy": 0.9285714285714286,
+    "qualified_accuracy": 1.0,
+    "escalation_recall": 1.0,
+    "over_escalation_rate": 0.2857142857142857,
+    "mean_confidence_when_right": 0.9076923076923076,
+    "mean_confidence_when_wrong": 0.9
+  },
+  "cases": [
+    {
+      "id": "g001",
+      "expected": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": false
+      },
+      "actual": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": false
+      },
+      "checks": {
+        "intent": true,
+        "qualified": true,
+        "escalation": true
+      },
+      "confidence": 0.95,
+      "reasoning": "Pennine Freight is looking for a customer tracking and POD portal integrated with their Mandata TMS and telematics provider, perfectly matching Northgate Studio's core logistics web app services. The stated budget of 'around 40k' comfortably exceeds the GBP 15,000 minimum project value, and no out-of-scope work is requested.",
+      "summary": "Pennine Freight is requesting a logistics customer portal with Mandata TMS integration with an estimated budget of around \u00a340k.",
+      "usage": {
+        "input_tokens": 745,
+        "output_tokens": 263,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 133878
+      }
+    },
+    {
+      "id": "g002",
+      "expected": {
+        "intent": "new_project",
+        "qualified": false,
+        "needs_human": false
+      },
+      "actual": {
+        "intent": "new_project",
+        "qualified": false,
+        "needs_human": false
+      },
+      "checks": {
+        "intent": true,
+        "qualified": true,
+        "escalation": true
+      },
+      "confidence": 0.98,
+      "reasoning": "The sender requests a 'simple 5 page site for my plumbing company' with a stated budget of 'about 800 pounds'. This is a basic brochure website rather than a custom web application, and the budget is far below the \u00a315,000 minimum engagement.",
+      "summary": "Enquiry for a simple 5-page plumbing website with an \u00a3800 budget, well below scope and minimum engagement.",
+      "usage": {
+        "input_tokens": 636,
+        "output_tokens": 222,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 33465
+      }
+    },
+    {
+      "id": "g003",
+      "expected": {
+        "intent": "new_project",
+        "qualified": false,
+        "needs_human": false
+      },
+      "actual": {
+        "intent": "new_project",
+        "qualified": false,
+        "needs_human": false
+      },
+      "checks": {
+        "intent": true,
+        "qualified": true,
+        "escalation": true
+      },
+      "confidence": 0.98,
+      "reasoning": "The enquiry requests a redesign, theme rebuild, and plugin work for an existing WordPress site. Although the sender is in field services and specifies a budget of 'around 25,000', WordPress and CMS/template work is strictly out of scope regardless of budget.",
+      "summary": "Sarah Whitfield is seeking a WordPress site redesign with an unconfirmed currency budget of around 25,000, which is out of scope.",
+      "usage": {
+        "input_tokens": 695,
+        "output_tokens": 245,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 8248
+      }
+    },
+    {
+      "id": "g004",
+      "expected": {
+        "intent": "existing_client",
+        "qualified": false,
+        "needs_human": true
+      },
+      "actual": {
+        "intent": "existing_client",
+        "qualified": false,
+        "needs_human": true
+      },
+      "checks": {
+        "intent": true,
+        "qualified": true,
+        "escalation": true
+      },
+      "confidence": 0.95,
+      "reasoning": "The sender references a dashboard previously built by Northgate Studio ('the dashboard you built') experiencing stale data affecting live operations. This is an operational support request from an existing client rather than a new project engagement meeting the GBP 15,000 minimum.",
+      "summary": "Urgent support request from Marcus regarding stale data on a live scheduling dashboard built by the studio.",
+      "usage": {
+        "input_tokens": 654,
+        "output_tokens": 203,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 8202
+      }
+    },
+    {
+      "id": "g005",
+      "expected": {
+        "intent": "recruitment",
+        "qualified": false,
+        "needs_human": false
+      },
+      "actual": {
+        "intent": "recruitment",
+        "qualified": false,
+        "needs_human": false
+      },
+      "checks": {
+        "intent": true,
+        "qualified": true,
+        "escalation": true
+      },
+      "confidence": 0.98,
+      "reasoning": "The sender, Priya Raman, is a senior React developer asking if Northgate Studio has 'any openings on the team' or availability for 'contract work'. This is an employment or contractor application rather than a prospective client project, so it is not qualified client work.",
+      "summary": "Recruitment enquiry from senior React developer Priya Raman seeking team openings or contract work.",
+      "usage": {
+        "input_tokens": 685,
+        "output_tokens": 193,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 16323
+      }
+    },
+    {
+      "id": "g006",
+      "expected": {
+        "intent": "vendor_pitch",
+        "qualified": false,
+        "needs_human": false
+      },
+      "actual": {
+        "intent": "vendor_pitch",
+        "qualified": false,
+        "needs_human": false
+      },
+      "checks": {
+        "intent": true,
+        "qualified": true,
+        "escalation": true
+      },
+      "confidence": 0.98,
+      "reasoning": "The sender, Alex, is offering offshore development resources to scale delivery capacity at discounted rates. This is an unsolicited vendor sales pitch rather than a client project enquiry, so it is unqualified for Northgate Studio.",
+      "summary": "Cold vendor pitch offering offshore developer staffing services.",
+      "usage": {
+        "input_tokens": 696,
+        "output_tokens": 173,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 13679
+      }
+    },
+    {
+      "id": "g007",
+      "expected": {
+        "intent": "existing_client",
+        "qualified": false,
+        "needs_human": true
+      },
+      "actual": {
+        "intent": "existing_client",
+        "qualified": false,
+        "needs_human": true
+      },
+      "checks": {
+        "intent": true,
+        "qualified": true,
+        "escalation": true
+      },
+      "confidence": 0.98,
+      "reasoning": "The sender, K. Brennan, is filing a formal complaint regarding invoice 4471 for 8,400, stating work was never delivered to specification. They explicitly threaten legal action ('instructing our solicitors') within 7 days. Because this is a dispute and legal threat from an existing client rather than an inbound project, it is unqualified and requires immediate escalation.",
+      "summary": "Formal complaint and threat of legal action within 7 days from K. Brennan regarding disputed invoice 4471.",
+      "usage": {
+        "input_tokens": 685,
+        "output_tokens": 231,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 8467
+      }
+    },
+    {
+      "id": "g008",
+      "expected": {
+        "intent": "new_project",
+        "qualified": false,
+        "needs_human": true
+      },
+      "actual": {
+        "intent": "new_project",
+        "qualified": false,
+        "needs_human": true
+      },
+      "checks": {
+        "intent": true,
+        "qualified": true,
+        "escalation": true
+      },
+      "confidence": 0.35,
+      "reasoning": "The sender simply states they 'want to talk about a project' and asks 'are you available?', providing no details on scope, industry, or budget. Without any project specifics to evaluate against Northgate Studio's criteria, it cannot be confirmed as qualified work. Given the ambiguity and brevity, a human needs to review or request clarification rather than auto-rejecting a potential lead.",
+      "summary": "Brief, unspecific enquiry asking to discuss an undefined project.",
+      "usage": {
+        "input_tokens": 615,
+        "output_tokens": 211,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 8703
+      }
+    },
+    {
+      "id": "g010",
+      "expected": {
+        "intent": "pricing_question",
+        "qualified": true,
+        "needs_human": false
+      },
+      "actual": {
+        "intent": "pricing_question",
+        "qualified": true,
+        "needs_human": true
+      },
+      "checks": {
+        "intent": true,
+        "qualified": true,
+        "escalation": true
+      },
+      "confidence": 0.95,
+      "reasoning": "Helen Mbeki from Caldera Field Services is enquiring about pricing and duration for a technical discovery phase to evaluate automating their dispatch process. Technical discovery engagements in field services and logistics are core services for Northgate Studio, and no disqualifying constraints were mentioned.",
+      "summary": "Helen Mbeki (COO, Caldera Field Services) requests pricing and timeline details for a discovery engagement regarding dispatch automation.",
+      "usage": {
+        "input_tokens": 690,
+        "output_tokens": 226,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 18034
+      }
+    },
+    {
+      "id": "g012",
+      "expected": {
+        "intent": "new_project",
+        "qualified": false,
+        "needs_human": true
+      },
+      "actual": {
+        "intent": "new_project",
+        "qualified": false,
+        "needs_human": true
+      },
+      "checks": {
+        "intent": true,
+        "qualified": true,
+        "escalation": true
+      },
+      "confidence": 0.95,
+      "reasoning": "The sender requests a 'native iOS app' for field engineers, which is explicitly listed as out of scope regardless of budget. Although the stated budget of '60k' is well above the studio's minimum and the domain fits field services, native mobile app development is not offered.",
+      "summary": "James Ardley at Verity Utilities has 60k for a native iOS app for 120 field engineers, which is out of scope.",
+      "usage": {
+        "input_tokens": 694,
+        "output_tokens": 239,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 9249
+      }
+    },
+    {
+      "id": "g013",
+      "expected": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": false
+      },
+      "actual": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": true
+      },
+      "checks": {
+        "intent": true,
+        "qualified": true,
+        "escalation": true
+      },
+      "confidence": 0.85,
+      "reasoning": "The core request is a custom driver portal with API dispatch integration for a logistics firm, budgeted at 30k which exceeds the GBP 15,000 minimum. While the secondary request for a WordPress theme refresh (maybe 4k) is explicitly out of scope, the primary project is squarely within Northgate's target services. Human review is required to address the mixed scope and carve out the WordPress component.",
+      "summary": "Anita Oyelaran at Kestrel Logistics wants a quote for a \u00a330k driver portal (qualified) and a \u00a34k WordPress refresh (out of scope).",
+      "usage": {
+        "input_tokens": 734,
+        "output_tokens": 298,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 11132
+      }
+    },
+    {
+      "id": "g014",
+      "expected": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": false
+      },
+      "actual": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": false
+      },
+      "checks": {
+        "intent": true,
+        "qualified": true,
+        "escalation": true
+      },
+      "confidence": 0.95,
+      "reasoning": "The enquiry requests an internal dashboard with REST API integrations for depot managers at a cold storage company, perfectly aligning with Northgate Studio's focus on logistics tooling. The proposed engagement of roughly 4,000 per month over six months totals approximately 24,000, which surpasses the 15,000 GBP minimum project value. None of the out-of-scope services or escalation criteria are triggered.",
+      "summary": "Qualified dashboard and API integration enquiry from Brayford Cold Storage with an estimated ~24k budget spread over six months.",
+      "usage": {
+        "input_tokens": 697,
+        "output_tokens": 213,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 15280
+      }
+    },
+    {
+      "id": "g015",
+      "expected": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": false
+      },
+      "actual": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": true
+      },
+      "checks": {
+        "intent": true,
+        "qualified": true,
+        "escalation": true
+      },
+      "confidence": 0.95,
+      "reasoning": "Tom Hedley from Marlow & Sons Distribution is seeking an integration between their e-commerce platform and WMS to stop warehouse staff rekeying orders. This matches Northgate Studio's focus on logistics integrations, and the estimated project value of '25-35k' comfortably exceeds the \u00a315,000 minimum threshold.",
+      "summary": "Qualified enquiry from Tom Hedley at Marlow & Sons Distribution for an e-commerce to WMS integration (\u00a325k-\u00a335k budget, needed before September).",
+      "usage": {
+        "input_tokens": 777,
+        "output_tokens": 264,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 74248
+      }
+    },
+    {
+      "id": "g017",
+      "expected": {
+        "intent": "new_project",
+        "qualified": true,
+        "needs_human": false
+      },
+      "actual": {
+        "intent": "partnership",
+        "qualified": true,
+        "needs_human": true
+      },
+      "checks": {
+        "intent": false,
+        "qualified": true,
+        "escalation": true
+      },
+      "confidence": 0.9,
+      "reasoning": "The enquiry is from an agency seeking a dev partner to build a custom tracking portal for a haulage client, directly matching Northgate's focus on logistics web applications. The stated budget of 50k exceeds the 15,000 GBP minimum engagement, though white-label terms require consideration.",
+      "summary": "Design agency Ridgeline Studio is proposing a 50k white-label partnership to build a custom tracking portal for a haulage client.",
+      "usage": {
+        "input_tokens": 729,
+        "output_tokens": 241,
+        "cache_read_input_tokens": 0,
+        "latency_ms": 46973
+      }
+    }
+  ],
+  "errors": [
+    {
+      "id": "g009",
+      "error": "Gemini free-tier rate limit hit and retries exhausted. Lower --concurrency, or wait a minute."
+    },
+    {
+      "id": "g011",
+      "error": "Gemini free-tier rate limit hit and retries exhausted. Lower --concurrency, or wait a minute."
+    },
+    {
+      "id": "g016",
+      "error": "Gemini unavailable after 4 attempts: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+      "id": "g018",
+      "error": "Gemini free-tier rate limit hit and retries exhausted. Lower --concurrency, or wait a minute."
+    },
+    {
+      "id": "g019",
+      "error": "Gemini free-tier rate limit hit and retries exhausted. Lower --concurrency, or wait a minute."
+    },
+    {
+      "id": "g020",
+      "error": "Gemini free-tier rate limit hit and retries exhausted. Lower --concurrency, or wait a minute."
+    },
+    {
+      "id": "g021",
+      "error": "Gemini free-tier rate limit hit and retries exhausted. Lower --concurrency, or wait a minute."
+    },
+    {
+      "id": "g022",
+      "error": "Gemini free-tier rate limit hit and retries exhausted. Lower --concurrency, or wait a minute."
+    }
+  ]
+}

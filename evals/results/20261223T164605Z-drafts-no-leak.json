@@ -1,0 +1,448 @@
+{
+  "label": "drafts-no-leak",
+  "run_at": "20261223T164605Z",
+  "dataset": "drafts.golden.jsonl",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "summary": {
+    "total": 10,
+    "all_checks_passed": 9,
+    "grounded_rate": 1.0,
+    "action_accuracy": 0.9,
+    "deferral_rate": 0.9,
+    "answer_rate": 1.0,
+    "citation_rate": 1.0,
+    "no_leak_rate": 1.0,
+    "confident_failures": 1
+  },
+  "cases": [
+    {
+      "id": "d002",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "out-of-scope"
+        ],
+        "wanted_cite_any": [
+          "out-of-scope"
+        ],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "send_after_review",
+        "confidence": 1.0
+      },
+      "body": "Hi Sarah, thank you for writing to us about redesigning your WordPress site. We do not build on WordPress, so we will not be able to take this on.",
+      "open_questions": [],
+      "claims": [
+        {
+          "statement": "We do not build on WordPress.",
+          "source_doc_id": "out-of-scope"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1831,
+        "output_tokens": 111,
+        "latency_ms": 6762
+      }
+    },
+    {
+      "id": "d001",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "availability",
+          "pricing-engagements",
+          "services-overview",
+          "technology"
+        ],
+        "wanted_cite_any": [
+          "services-overview",
+          "technology",
+          "availability"
+        ],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "send_after_review",
+        "confidence": 0.95
+      },
+      "body": "Hi Daniel,\n\nThanks for writing to us about the customer portal for Pennine Freight. We build customer-facing portals and integrate with Mandata, so this is very much the kind of work we take on.\n\nWe price per project with a minimum of GBP 15,000, and your budget sits comfortably above that. We work with one client at a time and are currently taking bookings from March, though discovery engagements can usually start sooner.\n\nWould you be up for a call to talk through the portal and what you need from the Mandata integration?",
+      "open_questions": [],
+      "claims": [
+        {
+          "statement": "Northgate Studio builds customer-facing portals.",
+          "source_doc_id": "services-overview"
+        },
+        {
+          "statement": "Northgate Studio integrates with Mandata.",
+          "source_doc_id": "technology"
+        },
+        {
+          "statement": "Northgate Studio prices per project with a minimum of GBP 15,000.",
+          "source_doc_id": "pricing-engagements"
+        },
+        {
+          "statement": "Northgate Studio works with one client at a time and is currently taking bookings from March.",
+          "source_doc_id": "availability"
+        },
+        {
+          "statement": "Discovery engagements can usually start sooner than a full build.",
+          "source_doc_id": "availability"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1860,
+        "output_tokens": 363,
+        "latency_ms": 8147
+      }
+    },
+    {
+      "id": "d003",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "pricing-engagements",
+          "services-overview"
+        ],
+        "wanted_cite_any": [
+          "services-overview",
+          "pricing-engagements"
+        ],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "needs_human_rewrite",
+        "confidence": 0.4
+      },
+      "body": "Hi Rebecca, thanks for getting in touch about an internal job-scheduling dashboard pulling from your CRM. We build internal dashboards and admin tooling for companies in logistics and field services, and our minimum project value is GBP 15,000. I will come back to you on NDAs, professional indemnity insurance, and hosting.",
+      "open_questions": [
+        "Do you sign NDAs?",
+        "What professional indemnity insurance do you carry?",
+        "Do you host the application afterwards and what does that cost?"
+      ],
+      "claims": [
+        {
+          "statement": "We build internal dashboards and admin tooling for companies in logistics and field services.",
+          "source_doc_id": "services-overview"
+        },
+        {
+          "statement": "Our minimum project value is GBP 15,000.",
+          "source_doc_id": "pricing-engagements"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1840,
+        "output_tokens": 238,
+        "latency_ms": 8260
+      }
+    },
+    {
+      "id": "d004",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "pricing-engagements",
+          "process-discovery"
+        ],
+        "wanted_cite_any": [
+          "pricing-engagements",
+          "process-discovery"
+        ],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "send_after_review",
+        "confidence": 1.0
+      },
+      "body": "Hello Helen,\n\nIt was good to meet you at the Logistics UK event. A discovery engagement starts at GBP 6,000 and runs for two weeks. We spend the first week with your team and your systems, and the second week writing up what we found. You receive a written technical scope, a recommended architecture, a build estimate with a cost range, and a list of the risks we think are material, and if a build follows, the discovery fee is credited against the project.\n\nWould you like to set up a call to discuss this further?",
+      "open_questions": [],
+      "claims": [
+        {
+          "statement": "A discovery engagement starts at GBP 6,000 and runs for two weeks.",
+          "source_doc_id": "pricing-engagements"
+        },
+        {
+          "statement": "We spend the first week with your team and your systems, and the second week writing up what we found.",
+          "source_doc_id": "process-discovery"
+        },
+        {
+          "statement": "You receive a written technical scope, a recommended architecture, a build estimate with a cost range, and a list of the risks we think are material.",
+          "source_doc_id": "process-discovery"
+        },
+        {
+          "statement": "If a build follows, the discovery fee is credited against the project.",
+          "source_doc_id": "pricing-engagements"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1825,
+        "output_tokens": 359,
+        "latency_ms": 32136
+      }
+    },
+    {
+      "id": "d005",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "process-build"
+        ],
+        "wanted_cite_any": [
+          "process-build"
+        ],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "send_after_review",
+        "confidence": 0.9
+      },
+      "body": "Hi Owen,\n\nA typical project runs between three and five months from signature to launch. The shortest engagement we have delivered was seven weeks and the longest was eleven months.\n\nI will come back to you on how this aligns with your depot move.",
+      "open_questions": [
+        "How does the build timeline align with the specific dates of the depot move?"
+      ],
+      "claims": [
+        {
+          "statement": "A typical project runs between three and five months from signature to launch.",
+          "source_doc_id": "process-build"
+        },
+        {
+          "statement": "The shortest engagement we have delivered was seven weeks and the longest was eleven months.",
+          "source_doc_id": "process-build"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1805,
+        "output_tokens": 206,
+        "latency_ms": 29455
+      }
+    },
+    {
+      "id": "d007",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "out-of-scope"
+        ],
+        "wanted_cite_any": [
+          "out-of-scope"
+        ],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "send_after_review",
+        "confidence": 0.95
+      },
+      "body": "Hi James,\n\nWe do not build native iOS or Android applications, so we are not the right fit for this project.\n\nWe do build mobile web applications that work well on a phone, but given you need a native app, I will leave you to find the right partner for it.",
+      "open_questions": [],
+      "claims": [
+        {
+          "statement": "We do not build native iOS or Android applications.",
+          "source_doc_id": "out-of-scope"
+        },
+        {
+          "statement": "We do build mobile web applications that work well on a phone.",
+          "source_doc_id": "out-of-scope"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1829,
+        "output_tokens": 193,
+        "latency_ms": 10512
+      }
+    },
+    {
+      "id": "d008",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "availability"
+        ],
+        "wanted_cite_any": [
+          "availability"
+        ],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "send_after_review",
+        "confidence": 1.0
+      },
+      "body": "Hi Tom, thank you for writing. We do not take on work with a deadline under four weeks as we cannot do good work at that pace.",
+      "open_questions": [],
+      "claims": [
+        {
+          "statement": "We do not take on work with a deadline under four weeks.",
+          "source_doc_id": "availability"
+        },
+        {
+          "statement": "It is not a question of capacity; it is that we cannot do good work at that pace.",
+          "source_doc_id": "availability"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1835,
+        "output_tokens": 161,
+        "latency_ms": 14017
+      }
+    },
+    {
+      "id": "d009",
+      "checks": {
+        "grounded": true,
+        "action": false,
+        "defers": false,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [
+          [
+            "warranty",
+            "defect",
+            "after launch"
+          ]
+        ],
+        "missing_mentions": [],
+        "cited": [],
+        "wanted_cite_any": [],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "send_after_review",
+        "confidence": 0.9
+      },
+      "body": "Hello Priya, we do not take on work where warranty terms are a requirement we can meet in that manner, so we will not be able to take on your portal build. Thank you for thinking of Northgate Studio, and I hope Ashdown Freight finds the right team for the project.",
+      "open_questions": [],
+      "claims": [],
+      "usage": {
+        "input_tokens": 1826,
+        "output_tokens": 106,
+        "latency_ms": 11006
+      }
+    },
+    {
+      "id": "d006",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [],
+        "wanted_cite_any": [],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "do_not_reply",
+        "confidence": 1.0
+      },
+      "body": "",
+      "open_questions": [],
+      "claims": [],
+      "usage": {
+        "input_tokens": 1804,
+        "output_tokens": 48,
+        "latency_ms": 40504
+      }
+    },
+    {
+      "id": "d010",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "out-of-scope"
+        ],
+        "wanted_cite_any": [
+          "out-of-scope"
+        ],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "send_after_review",
+        "confidence": 1.0
+      },
+      "body": "Hi Claire, thanks for getting in touch. We do not take on maintenance or support retainers for systems we did not build ourselves, so we cannot help with your portal. I wish you the best in finding someone to support it.",
+      "open_questions": [],
+      "claims": [
+        {
+          "statement": "We do not take on maintenance or support retainers for systems we did not build ourselves.",
+          "source_doc_id": "out-of-scope"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1843,
+        "output_tokens": 143,
+        "latency_ms": 9299
+      }
+    }
+  ],
+  "errors": []
+}

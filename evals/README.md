@@ -83,3 +83,13 @@ python run_evals.py --dataset datasets/enquiries.holdout.jsonl --label holdout-1
 which is a weaker guarantee than a blind set. The strongest version is real
 enquiries labelled by the business owner. Treat the number as indicative, not
 as an accuracy claim.
+
+## Why the result files are committed
+
+`results/` holds every run, including the ones that went backwards. They are the
+evidence behind every number quoted in the README and the docs, and they let
+anyone check a claim rather than take it on trust. `diff_runs.py` reads them, and
+`build_demo_data.py` builds the review queue from them — so the public demo shows
+output that can be traced to a specific timestamped run.
+
+Keeping only the good runs would make the directory a highlight reel.

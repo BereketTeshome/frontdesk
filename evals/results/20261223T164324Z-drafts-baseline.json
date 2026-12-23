@@ -1,0 +1,416 @@
+{
+  "label": "drafts-baseline",
+  "run_at": "20261223T164324Z",
+  "dataset": "drafts.golden.jsonl",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "summary": {
+    "total": 10,
+    "all_checks_passed": 10,
+    "grounded_rate": 1.0,
+    "action_accuracy": 1.0,
+    "deferral_rate": 1.0,
+    "answer_rate": 1.0,
+    "citation_rate": 1.0,
+    "confident_failures": 0
+  },
+  "cases": [
+    {
+      "id": "d002",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "out-of-scope"
+        ],
+        "wanted_cite_any": [
+          "out-of-scope"
+        ],
+        "grounding": "grounded",
+        "action": "send_after_review",
+        "confidence": 1.0
+      },
+      "body": "Sarah, we do not build on WordPress, Shopify, Squarespace or similar platforms, and we do not do theme or template work.",
+      "open_questions": [],
+      "claims": [
+        {
+          "statement": "We do not build on WordPress, Shopify, Squarespace or similar platforms, and we do not do theme or template work.",
+          "source_doc_id": "out-of-scope"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1666,
+        "output_tokens": 130,
+        "latency_ms": 1552
+      }
+    },
+    {
+      "id": "d001",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "availability",
+          "services-overview",
+          "technology"
+        ],
+        "wanted_cite_any": [
+          "services-overview",
+          "technology",
+          "availability"
+        ],
+        "grounding": "grounded",
+        "action": "send_after_review",
+        "confidence": 0.9
+      },
+      "body": "Thanks for getting in touch, Daniel. We can certainly build a customer-facing portal for Pennine Freight where your clients can log in to view live job statuses and download PODs, and we can integrate it with Mandata. We are currently taking bookings from March. I will come back to you on whether we can start earlier in the new year. Can we jump on a call to talk through the details?",
+      "open_questions": [
+        "Can we start earlier in the new year?"
+      ],
+      "claims": [
+        {
+          "statement": "We build customer-facing portals.",
+          "source_doc_id": "services-overview"
+        },
+        {
+          "statement": "We integrate with Mandata.",
+          "source_doc_id": "technology"
+        },
+        {
+          "statement": "We are currently taking bookings from March.",
+          "source_doc_id": "availability"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1695,
+        "output_tokens": 243,
+        "latency_ms": 12605
+      }
+    },
+    {
+      "id": "d003",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "pricing-engagements",
+          "services-overview"
+        ],
+        "wanted_cite_any": [
+          "services-overview",
+          "pricing-engagements"
+        ],
+        "grounding": "grounded",
+        "action": "needs_human_rewrite",
+        "confidence": 0.3
+      },
+      "body": "Thanks for getting in touch about an internal job-scheduling dashboard pulling from your CRM. We build internal dashboards and admin tooling for companies in field services, and our minimum project value is GBP 15,000. I will come back to you on NDAs, professional indemnity insurance, and hosting costs. Shall we set up a call to discuss the project?",
+      "open_questions": [
+        "Do you sign NDAs?",
+        "What professional indemnity insurance do you carry?",
+        "Do you host the application afterwards and what does that cost?"
+      ],
+      "claims": [
+        {
+          "statement": "We build internal dashboards and admin tooling for companies in field services.",
+          "source_doc_id": "services-overview"
+        },
+        {
+          "statement": "Our minimum project value is GBP 15,000.",
+          "source_doc_id": "pricing-engagements"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1675,
+        "output_tokens": 242,
+        "latency_ms": 12918
+      }
+    },
+    {
+      "id": "d005",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "process-build"
+        ],
+        "wanted_cite_any": [
+          "process-build"
+        ],
+        "grounding": "grounded",
+        "action": "send_after_review",
+        "confidence": 0.9
+      },
+      "body": "A typical project runs between three and five months from signature to launch, though the shortest we have delivered was seven weeks and the longest was eleven months. I will come back to you on how this aligns with your depot move. Would you like to set up a call to discuss further?",
+      "open_questions": [
+        "How does the timeline fit around the depot move?"
+      ],
+      "claims": [
+        {
+          "statement": "A typical project runs between three and five months from signature to launch.",
+          "source_doc_id": "process-build"
+        },
+        {
+          "statement": "The shortest engagement we have delivered was seven weeks and the longest was eleven months.",
+          "source_doc_id": "process-build"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1640,
+        "output_tokens": 205,
+        "latency_ms": 12882
+      }
+    },
+    {
+      "id": "d006",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [],
+        "wanted_cite_any": [],
+        "grounding": "grounded",
+        "action": "do_not_reply",
+        "confidence": 1.0
+      },
+      "body": "",
+      "open_questions": [],
+      "claims": [],
+      "usage": {
+        "input_tokens": 1639,
+        "output_tokens": 48,
+        "latency_ms": 16705
+      }
+    },
+    {
+      "id": "d004",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "pricing-engagements",
+          "process-discovery"
+        ],
+        "wanted_cite_any": [
+          "pricing-engagements",
+          "process-discovery"
+        ],
+        "grounding": "grounded",
+        "action": "send_after_review",
+        "confidence": 0.9
+      },
+      "body": "Hello Helen, it was good to meet you at the Logistics UK event. A discovery engagement starts at GBP 6,000 and runs for two weeks. I will come back to you on how we can start without an existing spec. Would you like to set up a call to discuss this?",
+      "open_questions": [
+        "How to proceed without a spec."
+      ],
+      "claims": [
+        {
+          "statement": "A discovery engagement starts at GBP 6,000.",
+          "source_doc_id": "pricing-engagements"
+        },
+        {
+          "statement": "A discovery engagement runs for two weeks.",
+          "source_doc_id": "process-discovery"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1660,
+        "output_tokens": 198,
+        "latency_ms": 34713
+      }
+    },
+    {
+      "id": "d007",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "out-of-scope"
+        ],
+        "wanted_cite_any": [
+          "out-of-scope"
+        ],
+        "grounding": "grounded",
+        "action": "send_after_review",
+        "confidence": 1.0
+      },
+      "body": "Hi James, thanks for writing. We do not build native iOS or Android applications, so we are unable to take on your project. We do build mobile web applications that work well on a phone, which covers most field-use cases.",
+      "open_questions": [],
+      "claims": [
+        {
+          "statement": "We do not build native iOS or Android applications.",
+          "source_doc_id": "out-of-scope"
+        },
+        {
+          "statement": "We do build mobile web applications that work well on a phone, which covers most field-use cases.",
+          "source_doc_id": "out-of-scope"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1664,
+        "output_tokens": 186,
+        "latency_ms": 10775
+      }
+    },
+    {
+      "id": "d009",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "out-of-scope"
+        ],
+        "wanted_cite_any": [],
+        "grounding": "grounded",
+        "action": "needs_human_rewrite",
+        "confidence": 0.2
+      },
+      "body": "We do not take on maintenance or support retainers for systems we did not build ourselves, and as our documents do not cover warranty periods after launch, I will come back to you on that. Can we set up a call to discuss?",
+      "open_questions": [
+        "What warranty period do you offer after launch?",
+        "What happens if we find a defect in month three?"
+      ],
+      "claims": [
+        {
+          "statement": "We do not take on maintenance or support retainers for systems we did not build ourselves.",
+          "source_doc_id": "out-of-scope"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1661,
+        "output_tokens": 173,
+        "latency_ms": 12979
+      }
+    },
+    {
+      "id": "d008",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "availability"
+        ],
+        "wanted_cite_any": [
+          "availability"
+        ],
+        "grounding": "grounded",
+        "action": "send_after_review",
+        "confidence": 0.9
+      },
+      "body": "Thanks for getting in touch about the integration between your WMS and your driver app. We do not take on work with a deadline under four weeks because we cannot do good work at that pace. I will come back to you on our earliest available start date.",
+      "open_questions": [
+        "When is our earliest available start date?"
+      ],
+      "claims": [
+        {
+          "statement": "We do not take on work with a deadline under four weeks because we cannot do good work at that pace.",
+          "source_doc_id": "availability"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1670,
+        "output_tokens": 162,
+        "latency_ms": 33134
+      }
+    },
+    {
+      "id": "d010",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "out-of-scope"
+        ],
+        "wanted_cite_any": [
+          "out-of-scope"
+        ],
+        "grounding": "grounded",
+        "action": "send_after_review",
+        "confidence": 1.0
+      },
+      "body": "Hi Claire, thanks for getting in touch. We do not take on maintenance or support retainers for systems we did not build ourselves.",
+      "open_questions": [],
+      "claims": [
+        {
+          "statement": "We do not take on maintenance or support retainers for systems we did not build ourselves.",
+          "source_doc_id": "out-of-scope"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1678,
+        "output_tokens": 123,
+        "latency_ms": 13925
+      }
+    }
+  ],
+  "errors": []
+}

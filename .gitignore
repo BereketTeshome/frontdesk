@@ -15,9 +15,9 @@ out/
 .env
 .env.local
 
-# Eval artifacts
-evals/results/
-evals/run_v2.log
 
 # Next.js build output
 web/out/
+
+# Scratch run logs (the committed result JSONs are the record)
+evals/*.log

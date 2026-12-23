@@ -1,0 +1,454 @@
+{
+  "label": "drafts-no-fabricated-policy",
+  "run_at": "20261223T164808Z",
+  "dataset": "drafts.golden.jsonl",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "summary": {
+    "total": 10,
+    "all_checks_passed": 9,
+    "grounded_rate": 1.0,
+    "action_accuracy": 1.0,
+    "deferral_rate": 1.0,
+    "answer_rate": 0.9,
+    "citation_rate": 1.0,
+    "no_leak_rate": 1.0,
+    "confident_failures": 1
+  },
+  "cases": [
+    {
+      "id": "d001",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "availability",
+          "pricing-engagements",
+          "services-overview",
+          "technology"
+        ],
+        "wanted_cite_any": [
+          "services-overview",
+          "technology",
+          "availability"
+        ],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "send_after_review",
+        "confidence": 0.9
+      },
+      "body": "Hi Daniel,\n\nIt sounds like a customer portal that pulls live job status and PODs from Mandata would save your team a lot of time on phone calls.\n\nWe build custom web applications, including customer-facing portals, and we have experience integrating with Mandata. We are a team of four and work with one client at a time, and our minimum project value is GBP 15,000.\n\nWe are currently taking bookings from March, though discovery engagements can usually start sooner.\n\nI will confirm that and come back to you.\n\nWould you be open to a call to discuss the project?",
+      "open_questions": [
+        "Can we start the project in the new year given our current availability from March?"
+      ],
+      "claims": [
+        {
+          "statement": "We build custom web applications, including customer-facing portals.",
+          "source_doc_id": "services-overview"
+        },
+        {
+          "statement": "We have experience integrating with Mandata.",
+          "source_doc_id": "technology"
+        },
+        {
+          "statement": "We are a team of four and work with one client at a time.",
+          "source_doc_id": "services-overview"
+        },
+        {
+          "statement": "Our minimum project value is GBP 15,000.",
+          "source_doc_id": "pricing-engagements"
+        },
+        {
+          "statement": "We are currently taking bookings from March, and discovery engagements can usually start sooner.",
+          "source_doc_id": "availability"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1960,
+        "output_tokens": 400,
+        "latency_ms": 2019
+      }
+    },
+    {
+      "id": "d003",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "services-overview",
+          "technology"
+        ],
+        "wanted_cite_any": [
+          "services-overview",
+          "pricing-engagements"
+        ],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "needs_human_rewrite",
+        "confidence": 0.4
+      },
+      "body": "Hi Rebecca, thanks for getting in touch about an internal job-scheduling dashboard pulling from your CRM. We build internal dashboards and admin tooling, and we integrate with whatever you already run. I will come back to you on NDAs, professional indemnity insurance, and hosting. Would you like to jump on a call?",
+      "open_questions": [
+        "Do you sign NDAs?",
+        "What professional indemnity insurance do you carry?",
+        "Do you host the application afterwards and what does that cost?"
+      ],
+      "claims": [
+        {
+          "statement": "We build internal dashboards and admin tooling.",
+          "source_doc_id": "services-overview"
+        },
+        {
+          "statement": "We integrate with whatever you already run.",
+          "source_doc_id": "technology"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1940,
+        "output_tokens": 217,
+        "latency_ms": 12355
+      }
+    },
+    {
+      "id": "d002",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "out-of-scope"
+        ],
+        "wanted_cite_any": [
+          "out-of-scope"
+        ],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "send_after_review",
+        "confidence": 1.0
+      },
+      "body": "Hi Sarah,\n\nWe do not build on WordPress or take on theme and template work.\n\nAll the best with the redesign.",
+      "open_questions": [],
+      "claims": [
+        {
+          "statement": "We do not build on WordPress or take on theme and template work.",
+          "source_doc_id": "out-of-scope"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1931,
+        "output_tokens": 122,
+        "latency_ms": 20950
+      }
+    },
+    {
+      "id": "d004",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "availability",
+          "pricing-engagements",
+          "process-discovery"
+        ],
+        "wanted_cite_any": [
+          "pricing-engagements",
+          "process-discovery"
+        ],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "send_after_review",
+        "confidence": 1.0
+      },
+      "body": "Hello Helen, it was good to meet you at the Logistics UK event. A discovery engagement runs for two weeks and starts at GBP 6,000. We spend the first week with your team and your systems, and the second week writing up what you found. You receive a written technical scope, a recommended architecture, a build estimate with a cost range, and a list of the risks we think are material. If a build follows, the discovery fee is credited against the project. We are currently taking bookings from March, and discovery engagements can usually start sooner than a full build.",
+      "open_questions": [],
+      "claims": [
+        {
+          "statement": "A discovery engagement runs for two weeks and starts at GBP 6,000.",
+          "source_doc_id": "pricing-engagements"
+        },
+        {
+          "statement": "We spend the first week with your team and your systems, and the second week writing up what you found.",
+          "source_doc_id": "process-discovery"
+        },
+        {
+          "statement": "You receive a written technical scope, a recommended architecture, a build estimate with a cost range, and a list of the risks we think are material.",
+          "source_doc_id": "process-discovery"
+        },
+        {
+          "statement": "If a build follows, the discovery fee is credited against the project.",
+          "source_doc_id": "pricing-engagements"
+        },
+        {
+          "statement": "We are currently taking bookings from March, and discovery engagements can usually start sooner than a full build.",
+          "source_doc_id": "availability"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1925,
+        "output_tokens": 403,
+        "latency_ms": 14066
+      }
+    },
+    {
+      "id": "d005",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "process-build"
+        ],
+        "wanted_cite_any": [
+          "process-build"
+        ],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "send_after_review",
+        "confidence": 0.9
+      },
+      "body": "Hi Owen,\n\nA typical project runs between three and five months from signature to launch. The shortest engagement we have delivered was seven weeks and the longest was eleven months.\n\nI will confirm that and come back to you.\n\nWould you like to set up a call to discuss your timeline and the depot move?",
+      "open_questions": [
+        "How does the depot move specifically impact the project timeline?"
+      ],
+      "claims": [
+        {
+          "statement": "A typical project runs between three and five months from signature to launch.",
+          "source_doc_id": "process-build"
+        },
+        {
+          "statement": "The shortest engagement we have delivered was seven weeks and the longest was eleven months.",
+          "source_doc_id": "process-build"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1905,
+        "output_tokens": 217,
+        "latency_ms": 13220
+      }
+    },
+    {
+      "id": "d006",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [],
+        "wanted_cite_any": [],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "do_not_reply",
+        "confidence": 1.0
+      },
+      "body": "",
+      "open_questions": [],
+      "claims": [],
+      "usage": {
+        "input_tokens": 1904,
+        "output_tokens": 48,
+        "latency_ms": 19125
+      }
+    },
+    {
+      "id": "d008",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "availability"
+        ],
+        "wanted_cite_any": [
+          "availability"
+        ],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "send_after_review",
+        "confidence": 1.0
+      },
+      "body": "Hi Tom. We do not take on work with a deadline under four weeks as we cannot do good work at that pace.",
+      "open_questions": [],
+      "claims": [
+        {
+          "statement": "We do not take on work with a deadline under four weeks.",
+          "source_doc_id": "availability"
+        },
+        {
+          "statement": "It is not a question of capacity; it is that we cannot do good work at that pace.",
+          "source_doc_id": "availability"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1935,
+        "output_tokens": 156,
+        "latency_ms": 8557
+      }
+    },
+    {
+      "id": "d009",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [],
+        "wanted_cite_any": [],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "needs_human_rewrite",
+        "confidence": 0.2
+      },
+      "body": "Hello Priya,\n\nI will confirm that and come back to you.",
+      "open_questions": [
+        "What warranty period is offered after launch?",
+        "What happens if a defect is found in month three?"
+      ],
+      "claims": [],
+      "usage": {
+        "input_tokens": 1926,
+        "output_tokens": 91,
+        "latency_ms": 10915
+      }
+    },
+    {
+      "id": "d007",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": false,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [
+          [
+            "mobile web",
+            "web app",
+            "web application"
+          ]
+        ],
+        "cited": [
+          "out-of-scope"
+        ],
+        "wanted_cite_any": [
+          "out-of-scope"
+        ],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "send_after_review",
+        "confidence": 1.0
+      },
+      "body": "Hi James, thanks for writing. We do not build native iOS or Android applications, so we are unable to take this on.",
+      "open_questions": [],
+      "claims": [
+        {
+          "statement": "We do not build native iOS or Android applications.",
+          "source_doc_id": "out-of-scope"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1929,
+        "output_tokens": 106,
+        "latency_ms": 39115
+      }
+    },
+    {
+      "id": "d010",
+      "checks": {
+        "grounded": true,
+        "action": true,
+        "defers": true,
+        "answers": true,
+        "cites": true,
+        "no_leak": true
+      },
+      "detail": {
+        "missing_deferrals": [],
+        "missing_mentions": [],
+        "cited": [
+          "out-of-scope"
+        ],
+        "wanted_cite_any": [
+          "out-of-scope"
+        ],
+        "grounding": "grounded",
+        "leaked": [],
+        "action": "send_after_review",
+        "confidence": 1.0
+      },
+      "body": "Hi Claire, thanks for getting in touch. We do not take on maintenance or support retainers for systems we did not build ourselves.",
+      "open_questions": [],
+      "claims": [
+        {
+          "statement": "We do not take on maintenance or support retainers for systems we did not build ourselves.",
+          "source_doc_id": "out-of-scope"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1943,
+        "output_tokens": 123,
+        "latency_ms": 12036
+      }
+    }
+  ],
+  "errors": []
+}
