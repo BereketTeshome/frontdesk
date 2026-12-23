@@ -17,6 +17,30 @@ from typing import Any
 from app.agent.verify import GroundingReport
 
 
+# Phrases that reveal the machinery behind the reply. Found by reading drafts
+# that passed every other check: one told a prospect "our documents do not cover
+# warranty periods". To the reader, the sender is the business - it does not
+# have documents, instructions, or a context window.
+LEAKY_PHRASES = [
+    "our documents",
+    "the documents",
+    "document does not",
+    "documents do not",
+    "knowledge base",
+    "my instructions",
+    "i was not given",
+    "the information provided",
+    "based on the provided",
+    "i do not have access",
+    "triage",
+]
+
+
+def leaked_phrases(body: str) -> list[str]:
+    lowered = body.lower()
+    return [phrase for phrase in LEAKY_PHRASES if phrase in lowered]
+
+
 def _matches_any(haystack: str, alternatives: list[str]) -> bool:
     """True if any spelling appears. Alternatives exist because "6,000",
     "6000" and "GBP 6,000" are the same answer."""
@@ -66,6 +90,9 @@ def score_draft(
         "answers": not missing_mentions,
         # At least one of the documents that should underpin the reply is cited.
         "cites": (not wanted_cites) or bool(cited & set(wanted_cites)),
+        # The reader is a prospect, not a developer. The reply must not explain
+        # how it was produced.
+        "no_leak": not leaked_phrases(body),
     }
 
     return DraftCaseResult(
@@ -77,6 +104,7 @@ def score_draft(
             "cited": sorted(cited),
             "wanted_cite_any": wanted_cites,
             "grounding": report.describe(),
+            "leaked": leaked_phrases(body),
             "action": draft.recommended_action.value,
             "confidence": draft.confidence,
         },
@@ -105,6 +133,7 @@ def summarize_drafts(results: list[DraftCaseResult]) -> dict[str, Any]:
         "deferral_rate": rate("defers"),
         "answer_rate": rate("answers"),
         "citation_rate": rate("cites"),
+        "no_leak_rate": rate("no_leak"),
         # The dangerous quadrant: a draft a reviewer would trust, that is wrong.
         "confident_failures": len(confident_but_wrong),
     }

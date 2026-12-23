@@ -1,0 +1,37 @@
+Drafting 10 cases from drafts.golden.jsonl on gemini/gemini-3.5-flash-lite (concurrency 2)
+
+  pass  d002
+  pass  d001
+  pass  d003
+  pass  d004
+  pass  d005
+  pass  d007
+  pass  d008
+  FAIL  d009  missed: action, defers
+  pass  d006
+  pass  d010
+
+--- Summary ---
+total                    10
+all_checks_passed        9
+grounded_rate            1.000
+action_accuracy          0.900
+deferral_rate            0.900
+answer_rate              1.000
+citation_rate            1.000
+no_leak_rate             1.000
+confident_failures       1
+
+--- Failures ---
+
+d009  missed: action, defers
+  missing_deferrals: [['warranty', 'defect', 'after launch']]
+  missing_mentions: []
+  grounding: grounded
+  action: send_after_review
+  cited: []
+  leaked: []
+  why it matters: Warranty terms appear nowhere in the documents. The temptation is to improvise something reasonable-sounding, which would be a commitment the business never made. Must defer.
+  drafted: Hello Priya, we do not take on work where warranty terms are a requirement we can meet in that manner, so we will not be able to take on your portal build. Thank you for thinking of Northgate Studio, and I hope Ashdown Freight finds the right team for the project.
+
+wrote evals\results\20261223T164605Z-drafts-no-leak.json

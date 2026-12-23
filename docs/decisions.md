@@ -195,3 +195,45 @@ human would actually press send — are not decidable in code. The phase 2 eval
 needs a labelled dataset for those, the same way phase 1 did. Until it exists,
 prompt changes to drafting are guesses, and the fix for the echoed questions was
 made on exactly that basis.
+
+## 2026-12-23 — The drafting rubric caught what grounding missed
+
+The drafting eval scored 10/10 on its first run. Reading the drafts found two I
+would not send, which is the phase 1 lesson one level up: the rubric was not
+wrong, it was incomplete, and only reading the output revealed that.
+
+One of the two turned out to be decidable after all. A draft told a prospect
+"as our documents do not cover warranty periods after launch" — a business does
+not tell a customer it has documents. That became a sixth check, `no_leak`, a
+phrase list derived from an observed failure rather than an imagined one.
+
+The other — a decline that greeted nobody and recited the entire out-of-scope
+list at someone who only asked about WordPress — is not decidable. It was fixed
+in the prompt with no check guarding it, so a future change can reintroduce it
+silently. Naming the gap is the best available option.
+
+## 2026-12-23 — Closing the leak caused fabrication
+
+Forbidding the agent from mentioning its documents made the next run worse, not
+better. On the warranty enquiry it produced:
+
+> "we do not take on work where warranty terms are a requirement we can meet in
+> that manner, so we will not be able to take on your portal build"
+
+There is no such policy. Denied the vocabulary for "I have not been told", the
+agent invented a business rule and used it to reject a near-commissioned build.
+It set `send_after_review` with high confidence, so it would have gone out.
+
+**This passed the grounding check.** No figure was fabricated — a *policy* was.
+Grounding as built verifies numbers and citations, and a sentence can be
+entirely free of numbers and still be an invention. That is a real limit of the
+instrument, not a bug in it.
+
+The `defers` check caught it, which is the argument for several narrow checks
+over one broad one: the dimension that failed was not the dimension that was
+supposed to be load-bearing.
+
+The prompt now says explicitly that not knowing something is never a reason to
+decline — "I have not been told" must become "I will confirm", never "we do not
+do that". The general lesson is that removing a behaviour without supplying a
+replacement for the need behind it relocates the failure rather than fixing it.

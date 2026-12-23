@@ -134,7 +134,9 @@ def main() -> int:
         for r in sorted(failed, key=lambda r: r.case_id):
             missed = [name for name, ok in r.checks.items() if not ok]
             print(f"\n{r.case_id}  missed: {', '.join(missed)}")
-            for key in ("missing_deferrals", "missing_mentions", "grounding", "action", "cited"):
+            for key in (
+                "missing_deferrals", "missing_mentions", "grounding", "action", "cited", "leaked",
+            ):
                 print(f"  {key}: {r.detail[key]}")
             if r.notes:
                 print(f"  why it matters: {r.notes}")

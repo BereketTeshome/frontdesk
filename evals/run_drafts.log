@@ -1,0 +1,24 @@
+Drafting 10 cases from drafts.golden.jsonl on gemini/gemini-3.5-flash-lite (concurrency 2)
+
+  pass  d002
+  pass  d001
+  pass  d003
+  pass  d005
+  pass  d006
+  pass  d004
+  pass  d007
+  pass  d009
+  pass  d008
+  pass  d010
+
+--- Summary ---
+total                    10
+all_checks_passed        10
+grounded_rate            1.000
+action_accuracy          1.000
+deferral_rate            1.000
+answer_rate              1.000
+citation_rate            1.000
+confident_failures       0
+
+wrote evals\results\20261223T164324Z-drafts-baseline.json
