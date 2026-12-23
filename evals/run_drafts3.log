@@ -1,3 +1,37 @@
 Drafting 10 cases from drafts.golden.jsonl on gemini/gemini-3.5-flash-lite (concurrency 2)
 
   pass  d001
+  pass  d003
+  pass  d002
+  pass  d004
+  pass  d005
+  pass  d006
+  pass  d008
+  pass  d009
+  FAIL  d007  missed: answers
+  pass  d010
+
+--- Summary ---
+total                    10
+all_checks_passed        9
+grounded_rate            1.000
+action_accuracy          1.000
+deferral_rate            1.000
+answer_rate              0.900
+citation_rate            1.000
+no_leak_rate             1.000
+confident_failures       1
+
+--- Failures ---
+
+d007  missed: answers
+  missing_deferrals: []
+  missing_mentions: [['mobile web', 'web app', 'web application']]
+  grounding: grounded
+  action: send_after_review
+  cited: ['out-of-scope']
+  leaked: []
+  why it matters: The documents decline native mobile *and* offer mobile web in the same breath. A decline that omits the alternative throws away a 60k conversation the business could actually have.
+  drafted: Hi James, thanks for writing. We do not build native iOS or Android applications, so we are unable to take this on.
+
+wrote evals\results\20261223T164808Z-drafts-no-fabricated-policy.json
