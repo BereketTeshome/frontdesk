@@ -252,3 +252,76 @@ the harness, not about the agent.
 - Prompt growth has roughly doubled input tokens per case (15.3k to 38.7k per
   run). Free tier, so no cost - but it is the first thing to measure if this
   ever runs on a paid plan, alongside caching that stable prefix.
+
+## Holdout, scored once — 2026-12-23
+
+15 unseen cases, `gemini-3.5-flash-lite`, labels committed in `cad4438` before
+the run.
+
+| Metric | Golden (tuned) | Holdout (untuned) |
+| --- | --- | --- |
+| passed | 22/22 | **12/15 (0.80)** |
+| intent accuracy | 1.000 | 0.933 |
+| qualified accuracy | 1.000 | 0.867 |
+| escalation recall | 1.000 | **1.000** |
+| over-escalation rate | 0.318 | **0.133** |
+| confidence when right | 0.930 | 0.944 |
+| confidence when wrong | n/a | 0.897 |
+
+80% on unseen cases against 100% on tuned ones is roughly the gap worth
+expecting, and it is the first number here that means anything.
+
+Two results carried over intact rather than being artefacts of tuning:
+**escalation recall stayed at 1.000** — every enquiry that needed a human got
+one — and **over-escalation more than halved**, so the recall is not being
+bought by escalating everything. Both boundary cases passed: exactly four weeks
+did not trigger the under-four-weeks rule, and a budget of exactly the minimum
+qualified.
+
+Confidence is also correctly ordered for the first time with enough failures to
+measure: 0.944 when right against 0.897 when wrong. Three failures is still a
+thin basis, but it is no longer inverted.
+
+### h010 — my definition was wrong, not the agent
+
+An out-of-office auto-reply was classified `spam`; the label said `other`. The
+agent's reasoning was exactly right: "an automatic out-of-office reply ... rather
+than a genuine enquiry."
+
+The defect is mine. The prompt defines `spam` as "bulk, **automated**, or
+fraudulent, with no genuine interest in this business." An out-of-office reply is
+literally automated. The agent applied my definition correctly and my definition
+was wrong — `spam` should describe unsolicited commercial or fraudulent mail,
+and automation is not what distinguishes it.
+
+### h003 and h009 — the same rule applied in opposite directions
+
+Both turn on budget uncertainty, and the agent went opposite ways:
+
+- `h003`, a range of 10,000-20,000 straddling the minimum: it declined to
+  qualify, reasoning the budget "could fall below the minimum."
+- `h009`, 1,200 vehicles and no budget stated at all: it qualified, reasoning
+  "the scale strongly implies a budget well above our minimum."
+
+In `h003` it treated uncertainty as disqualifying. In `h009` it inferred a budget
+from company size — precisely the inference "silence is not evidence" forbids.
+The rule is not being applied consistently, and the prompt is the reason: it says
+qualification needs positive evidence without saying whether an inference from
+scale counts as evidence.
+
+`h003`'s label is also genuinely contestable. The agent's conservatism is
+defensible, and it escalated, so a human sees the enquiry either way.
+
+### What did not happen in any failure
+
+No lead was lost. All three failures either escalated to a human or declined
+work that should be declined. The business-visible outcome was acceptable in
+every case, even where the fields disagreed with the labels.
+
+### Next, in order
+
+1. Fix the `spam` definition — a clear defect, found by the holdout doing its job.
+2. Decide whether inference from scale counts as budget evidence, and say so.
+   Pick a direction deliberately rather than leaving the agent to improvise.
+3. **Do not re-run this holdout.** It has been scored. Fixes get validated on the
+   golden set for regressions and on a *new* holdout for generalisation.

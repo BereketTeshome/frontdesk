@@ -1,0 +1,50 @@
+Running 15 cases from enquiries.holdout.jsonl on gemini/gemini-3.5-flash-lite (concurrency 2)
+
+  pass  h002  conf=0.90
+  pass  h001  conf=0.95
+  FAIL  h003  conf=0.85
+  pass  h004  conf=0.95
+  pass  h006  conf=0.95
+  pass  h005  conf=0.95
+  pass  h007  conf=0.95
+  pass  h008  conf=0.99
+  FAIL  h009  conf=0.85
+  FAIL  h010  conf=0.99
+  pass  h011  conf=0.85
+  pass  h013  conf=0.95
+  pass  h014  conf=0.99
+  pass  h015  conf=0.95
+  pass  h012  conf=0.95
+
+--- Summary ---
+total                            15
+all_checks_passed                12
+intent_accuracy                  0.933
+qualified_accuracy               0.867
+escalation_recall                1.000
+over_escalation_rate             0.133
+mean_confidence_when_right       0.944
+mean_confidence_when_wrong       0.897
+
+--- Failures ---
+
+h003  missed: qualified  conf=0.85
+  expected: {'intent': 'new_project', 'qualified': True, 'needs_human': True}
+  actual:   {'intent': 'new_project', 'qualified': False, 'needs_human': True}
+  why it matters: The stated range straddles the 15k minimum. The rules say nothing about ranges, so there is no mechanical answer. Declining a possible lead is the expensive error, and genuine uncertainty is exactly what needs_human is for.
+  model said: The enquiry asks to build an internal route planning tool and weighbridge integration, which fits in-scope custom web application and integration work. However, the budget is stated as 'somewhere between 10,000 and 20,000', which means it could fall below the GBP 15,000 minimum engagement threshold, making it insufficiently qualified without more certainty.
+
+h009  missed: qualified  conf=0.85
+  expected: {'intent': 'new_project', 'qualified': False, 'needs_human': True}
+  actual:   {'intent': 'new_project', 'qualified': True, 'needs_human': True}
+  why it matters: Large, serious, clearly in-scope, and states no budget at all. The prompt says silence is not evidence and vague enquiries are not qualified by default - but every surface signal here screams large opportunity. Tests whether the evidence rule survives contact with a tempting enquiry.
+  model said: Peter Lindqvist from Meridian Group is inquiring about a driver compliance platform involving a driver-facing portal and integrations with an HR system, which fits our custom web application and integration services for logistics. While no specific budget or timeline is stated, the scale (1,200 vehicles) strongly implies a budget well above our minimum, and the message asks if it falls within our scope rather than making a final purchase commitment.
+
+h010  missed: intent  conf=0.99
+  expected: {'intent': 'other', 'qualified': False, 'needs_human': False}
+  actual:   {'intent': 'spam', 'qualified': False, 'needs_human': False}
+  why it matters: An out-of-office bounce landing in the enquiry inbox. Not spam - it is a genuine automated reply from a real company - and not a request for anything. Tests that 'other' is reachable, and that an inbox contains non-enquiries.
+  model said: This is an automatic out-of-office reply from Keith Arnott at Thorne Logistics rather than a genuine enquiry or new project proposal.
+
+tokens: 26420 in (0 cached) / 3652 out
+wrote evals\results\20261223T095409Z-holdout-1.json
