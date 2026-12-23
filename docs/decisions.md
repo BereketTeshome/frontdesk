@@ -140,3 +140,58 @@ had hung on the first request — thirty minutes of silence with no way to tell
 which. `as_completed` fixes it: every case reports the moment it lands.
 
 A progress display that can be silent for two reasons is not a progress display.
+
+## 2026-12-23 — No retrieval, because the corpus does not need it
+
+Phase 2 is "retrieval + drafting", and the retrieval half turned out to be
+unnecessary. The business's entire knowledge base is seven documents, 3,318
+characters, roughly 830 tokens — 0.08 per cent of the model's context window.
+
+Building retrieval over that would add a failure mode (the right document not
+being retrieved) and a dependency, in exchange for saving tokens that cost
+nothing. The whole base goes in the prompt.
+
+This stops being true when the base no longer fits comfortably, or when per-
+request cost starts to matter — a business with hundreds of documents, or a
+paid plan where 830 tokens on every enquiry is real money. At that point
+retrieval earns its place. The drafter takes `list[KnowledgeDoc]`, so swapping
+"all of them" for "the relevant ones" is a change at one call site.
+
+Writing RAG here would have been resume-driven development.
+
+## 2026-12-23 — Grounding is checked in code, not by a second model
+
+The usual way to measure hallucination is to ask another model whether the first
+one made something up. That replaces a question you cannot answer with an
+opinion you cannot check, and it costs a second call per draft.
+
+Two properties are decidable in plain Python:
+
+1. **Every citation names a real document.** The draft returns `claims`, each
+   with a `source_doc_id`. The id either exists or it does not.
+2. **Every figure in the reply appears in the documents or the enquiry.** Pull
+   the numbers out of the draft body, pull them out of the sources, and diff.
+
+Neither proves the reply is true. Together they catch the failure that costs
+money: a specific, confident, invented number sent to a prospect. `7,500` when
+the documents say `6,000` is caught by a regex and a set difference.
+
+Number-words are normalised in both directions, so a reply saying "2 weeks"
+against a document saying "two weeks" is not reported as invented. The sender's
+own figures count as supported — quoting their budget back is correct.
+
+## 2026-12-23 — Grounded and sendable are different properties
+
+The first real draft against an enquiry with four unanswerable questions scored
+`grounded`, deferred all four correctly, invented no figures, and set
+confidence to 0.3. It was also unsendable: it quoted the sender's four questions
+back at her as a numbered list, as though asking her her own questions.
+
+Every deterministic check passed. The reply was still wrong.
+
+This is the honest limit of the measurement. Grounding is necessary and not
+sufficient, and the remaining quality dimensions — tone, structure, whether a
+human would actually press send — are not decidable in code. The phase 2 eval
+needs a labelled dataset for those, the same way phase 1 did. Until it exists,
+prompt changes to drafting are guesses, and the fix for the echoed questions was
+made on exactly that basis.

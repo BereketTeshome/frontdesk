@@ -132,3 +132,64 @@ class ClassificationRecord(BaseModel):
     output_tokens: int = 0
     cache_read_input_tokens: int = 0
     latency_ms: int = 0
+
+
+# --- Phase 2: grounded reply drafting -------------------------------------
+
+
+class KnowledgeDoc(BaseModel):
+    """One document from the business's own material.
+
+    Deliberately flat text rather than chunks: a small business's knowledge base
+    is a handful of short documents, and chunking buys nothing until it stops
+    fitting in a prompt.
+    """
+
+    id: str = Field(description="Stable, human-readable, e.g. 'pricing-engagements'.")
+    title: str
+    text: str
+
+
+class Claim(BaseModel):
+    """A factual assertion in the draft, tied to the document that supports it.
+
+    This is what makes grounding checkable without a second model judging the
+    first: `source_doc_id` either names a real document or it does not.
+    """
+
+    statement: str = Field(description="The claim as made in the reply, in one sentence.")
+    source_doc_id: str = Field(description="id of the knowledge document supporting it.")
+
+
+class ReplyAction(str, Enum):
+    send_after_review = "send_after_review"
+    needs_human_rewrite = "needs_human_rewrite"
+    do_not_reply = "do_not_reply"
+
+
+class ReplyDraft(BaseModel):
+    """A drafted reply plus everything needed to audit it before sending."""
+
+    body: str = Field(description="The reply itself, ready for a human to read.")
+    claims: list[Claim] = Field(
+        default_factory=list,
+        description="Every factual claim the reply makes about this business.",
+    )
+    open_questions: list[str] = Field(
+        default_factory=list,
+        description="What the enquiry asked that the documents do not answer.",
+    )
+    recommended_action: ReplyAction
+    confidence: float = Field(ge=0.0, le=1.0)
+
+
+class DraftRecord(BaseModel):
+    """A draft plus what it cost and which configuration produced it."""
+
+    enquiry_id: str
+    draft: ReplyDraft
+    provider: str
+    model: str
+    input_tokens: int = 0
+    output_tokens: int = 0
+    latency_ms: int = 0
