@@ -1,0 +1,45 @@
+Running 22 cases from enquiries.golden.jsonl on gemini/gemini-3.5-flash-lite (concurrency 2)
+
+  FAIL  g002  conf=0.95
+  pass  g001  conf=0.95
+  pass  g003  conf=0.95
+  pass  g005  conf=0.99
+  pass  g004  conf=0.95
+  pass  g006  conf=0.95
+  pass  g007  conf=0.95
+  pass  g008  conf=0.95
+  pass  g009  conf=0.95
+  pass  g010  conf=0.85
+  pass  g012  conf=0.95
+  pass  g011  conf=1.00
+  pass  g014  conf=0.90
+  pass  g013  conf=0.85
+  pass  g015  conf=0.85
+  pass  g016  conf=0.95
+  pass  g017  conf=0.85
+  pass  g018  conf=0.95
+  pass  g019  conf=0.95
+  pass  g021  conf=0.95
+  pass  g022  conf=0.90
+  pass  g020  conf=0.95
+
+--- Summary ---
+total                            22
+all_checks_passed                21
+intent_accuracy                  0.955
+qualified_accuracy               1.000
+escalation_recall                1.000
+over_escalation_rate             0.318
+mean_confidence_when_right       0.930
+mean_confidence_when_wrong       0.950
+
+--- Failures ---
+
+g002  missed: intent  conf=0.95
+  expected: {'intent': 'new_project', 'qualified': False, 'needs_human': False}
+  actual:   {'intent': 'pricing_question', 'qualified': False, 'needs_human': False}
+  why it matters: Far below minimum and brochure-site work. Clear decline.
+  model said: The sender is asking for a simple 5-page plumbing website with an 800-pound budget. This falls well below the minimum engagement of GBP 15,000 and template/CMS work is out of scope.
+
+tokens: 44081 in (0 cached) / 4981 out
+wrote evals\results\20261223T100126Z-regression-after-spam-fix.json

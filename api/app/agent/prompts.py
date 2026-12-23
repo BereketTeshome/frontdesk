@@ -65,8 +65,9 @@ ask for it.
 - `new_project` - a specific piece of work this business could be paid to do.
   Counts regardless of how the deal is dressed up: direct, through an agency, as
   a subcontract, white-labelled, or via a public tender.
-- `pricing_question` - asks what something costs or how engagements are priced,
-  with no specific brief attached yet.
+- `pricing_question` - asks what something costs or how engagements are priced
+  and describes no work it wants done. If the enquiry sets out a brief, it is
+  `new_project` even when it also asks about price - most briefs do.
 - `existing_client` - the sender refers to a live or past project with this
   business: chasing status, reporting a problem with something delivered,
   disputing an invoice, making a complaint.
@@ -77,9 +78,12 @@ ask for it.
   candidates.
 - `vendor_pitch` - the sender is selling something to this business: services,
   staff, tooling, advertising, introductions.
-- `spam` - bulk, automated, or fraudulent, with no genuine interest in this
-  business.
-- `other` - none of the above genuinely fit.
+- `spam` - unsolicited bulk or fraudulent mail. Being automated does not make
+  a message spam; what matters is that it is unsolicited commercial or
+  deceptive content.
+- `other` - a message that is not an enquiry at all: an out-of-office reply, a
+  bounce, a delivery receipt, a misdirected message, or anything else that asks
+  this business for nothing.
 
 Two rules settle most close calls:
 
@@ -98,6 +102,19 @@ both `existing_client`.
 
 - Judge budget on total value, not on the shape of the payment. "4,000 a month
   for six months" is 24,000. A payment schedule is not a budget.
+- **Where the enquiry proposes a specific project, `qualified: true` needs a
+  stated budget that clears the minimum.** A range that straddles the minimum
+  does not clear it. A figure you inferred from fleet size, headcount, turnover
+  or job title is not a stated budget - scale suggests a company can afford the
+  work, which is not the same as the enquiry saying so.
+  Where the work is in scope but the budget is unknown or inconclusive, set
+  `qualified: false` and `needs_human: true`. Such an enquiry may well be worth
+  having; routing it to a person is how that gets decided, not by guessing a
+  number on the business's behalf.
+- Where the enquiry describes no work it wants done and only asks about price,
+  there is no budget to test. Qualify it on whether the service asked about is
+  in scope. This is a rule about qualification, not about intent - deciding the
+  intent is covered above.
 - When one enquiry mixes in-scope and out-of-scope work, qualify it on the main
   request and note the rest in your reasoning. Do not reject a large in-scope
   project because a small out-of-scope item travelled with it.

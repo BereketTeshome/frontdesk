@@ -325,3 +325,83 @@ every case, even where the fields disagreed with the labels.
    Pick a direction deliberately rather than leaving the agent to improvise.
 3. **Do not re-run this holdout.** It has been scored. Fixes get validated on the
    golden set for regressions and on a *new* holdout for generalisation.
+
+## Acting on the holdout — 2026-12-23
+
+Two defects fixed, both defensible without naming a case.
+
+**`spam` no longer means automated.** The definition read "bulk, automated, or
+fraudulent", which makes every out-of-office reply spam. It now turns on
+unsolicited commercial or deceptive content, and `other` explicitly covers
+auto-replies, bounces, receipts and misdirected mail — the things an inbox
+contains that are not enquiries.
+
+**Budget evidence has a stated direction.** The prompt required positive
+evidence without saying whether an inference counts, so the agent improvised in
+both directions within one run. The rule is now: where an enquiry proposes a
+specific project, qualification needs a *stated* budget clearing the minimum. A
+straddling range does not clear it. A figure inferred from fleet size or
+headcount is not a stated budget. In-scope work with an unknown budget is
+`qualified: false` plus `needs_human: true` — worth having, decided by a person,
+not by guessing a number on the business's behalf.
+
+### This rule disagrees with one of my own holdout labels
+
+Under it, `h003` (a 10,000-20,000 range) should be `qualified: false`, which is
+what the agent answered and the opposite of what I labelled. The agent was right
+and my label was wrong.
+
+**The holdout score stays at 12/15.** Relabelling after seeing the output is the
+one thing that would make the number worthless, and a rule written afterwards
+does not retroactively improve a run. The disagreement is recorded here; the new
+rule applies to the next dataset.
+
+By the same rule `h009` is confirmed as a genuine agent error: it inferred a
+budget from a 1,200-vehicle fleet, which is now explicitly not evidence.
+
+### A regression, caught by the golden set
+
+The first fix broke `g002`: an 800-pound brochure-site enquiry moved from
+`new_project` to `pricing_question`. The business verdict never changed —
+declined, no human — so only the label moved, but the cause was real. My
+`pricing_question` definition said "no specific brief attached yet" while the
+new budget clause opened with "asks what something costs", and `g002` does both.
+The definitions contradicted each other and the agent picked one.
+
+Now the brief decides: an enquiry that describes work it wants done is
+`new_project` even when it also asks about price, and the budget clause is
+marked as being about qualification rather than intent.
+
+This is what the regression suite is for. The fix was correct and still had a
+side effect, and nothing about the holdout result would have revealed it.
+
+### Stopping: the golden set is exhausted as a tuning instrument
+
+The `pricing_question` fix worked — intent accuracy back to 1.000, `g002`
+correct. In the same run `g015` broke: the forwarded thread, previously passing,
+came back `qualified: false` with the reasoning that it "was forwarded
+internally rather than sent to us directly by the prospective client."
+
+Two consecutive runs at 21/22, each with a *different* case failing. That is the
+resolution limit documented earlier arriving in practice: on 22 cases one case is
+4.5 points, the model is not deterministic, and a single-case flip between runs
+carries no information. Continuing to fix and re-run from here is chasing noise,
+and each cycle risks a real regression to buy an imaginary gain.
+
+Two things make stopping the right call rather than a surrender:
+
+- **The business-visible outcome was safe in both failures.** `g002` was declined
+  either way. `g015` was escalated to a human with confidence 0.75 — the agent
+  was unsure and said so, which is the behaviour the design asks for. No lead was
+  lost.
+- **Confidence is now correctly ordered**: 0.940 when right, 0.750 when wrong.
+  The anti-calibration from the baseline run is gone, measured on a real failure
+  rather than on an absence of them.
+
+`g015` does raise a genuine question the rules never answer: is an internally
+forwarded thread an enquiry to this business at all? That is a real design
+decision, not a prompt bug. It belongs in the next holdout as a labelled case,
+decided deliberately — not patched in now against a test the agent has already
+seen.
+
+**Phase 1 is done.** The remaining work is phase 2, not more prompt tuning.

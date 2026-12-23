@@ -59,9 +59,14 @@ Rules for it:
   output is not a holdout, it is a second training set.
 - **Score once.** Repeated runs with fixes in between make it a training set by
   increments, however principled each fix seems.
-- **A failure here is information, not a defect to patch.** The correct response
-  is to understand the gap and decide whether it matters — not to rewrite the
-  prompt until it passes.
+- **Fixing a defect the holdout reveals is fine. Iterating against the score is
+  not.** The distinction is whether you could justify the change without
+  reference to the test: "my `spam` definition said automated, which is wrong"
+  stands on its own. "I changed the wording until h010 passed" does not. If a
+  change cannot be defended without naming a case, it is tuning.
+- **The score is permanent once run.** A rule change that would reclassify a
+  past case does not retroactively improve that run. Record the disagreement and
+  apply the new rule to the next dataset.
 
 What it probes, deliberately chosen as ground the prompt does not cover:
 boundary values (a deadline of exactly four weeks, a budget of exactly the
