@@ -33,5 +33,9 @@ SAMPLE_PROFILE = BusinessProfile(
         "The enquiry mentions legal action, a complaint, a refund, or a dispute",
         "The enquiry is from a government body, a public tender, or asks for an RFP response",
         "The work would be qualified but the stated deadline is under four weeks",
+        (
+            "The enquiry is being declined but states a budget at or above the "
+            "minimum engagement, or signals a larger follow-on project"
+        ),
     ],
 )
