@@ -195,3 +195,60 @@ So the next fix is not more prompt tuning. It is defining the categories — and
 deciding whether some of them should exist at all, since `support_request` and
 `existing_client` overlap by construction for any enquiry from a current client
 with a problem.
+
+## Defining the schema, not tuning the prompt — 2026-12-23
+
+| Run | pass | intent | qualified | esc. recall | over-esc. |
+| --- | --- | --- | --- | --- | --- |
+| baseline | 13 | 0.864 | 0.773 | 0.750 | 0.227 |
+| prompt v2 | 17 | 0.864 | 0.909 | 1.000 | 0.273 |
+| prompt v3 | 17 | 0.818 | 0.955 | 1.000 | 0.409 |
+| intents defined | 21 | 1.000 | 0.955 | 1.000 | 0.318 |
+| qualified defined | **22** | 1.000 | 1.000 | 1.000 | 0.318 |
+
+Two changes moved five cases, and neither was prompt tuning:
+
+**Deleted a category.** `support_request` and `existing_client` sorted on
+different axes - one on what the sender wants, the other on who they are - so a
+current client with a broken dashboard satisfied both and the model had no
+principled way to choose. No golden case ever expected `support_request`; it
+existed only as a wrong answer the agent could reach for. Removing it fixed two
+cases.
+
+**Defined the remaining eight**, with two tie-breakers: which way the money
+moves (`new_project` if the business gets paid, `vendor_pitch` if it pays), and
+a claimed relationship outranking everything else. That fixed the other two.
+
+**Defined `qualified` for enquiries that propose no work.** `g016` was not a
+model error. A status chase offers nothing to qualify, the field had no stated
+meaning in that case, and the model filled the gap on its own. Saying so
+explicitly fixed it with no regression.
+
+### 22/22 is not a generalisation estimate
+
+Four consecutive prompt changes were each written against failures in **this**
+dataset. The agent has now effectively seen the test. A score produced that way
+measures how well the prompt was fitted to 22 known cases, not how the agent
+will behave on an enquiry nobody has labelled.
+
+What this run does support: the schema defects were real, and fixing them did
+not break anything that previously worked - zero regressions across the last two
+changes.
+
+What it does not support: any claim about accuracy on live traffic.
+
+**The next dataset must be a holdout** - written without looking at the prompt,
+scored once, never tuned against. Until that exists, 22/22 is a statement about
+the harness, not about the agent.
+
+### Smaller notes
+
+- `mean_confidence_when_wrong` is now null because nothing fails. The
+  anti-calibration finding from the baseline run is therefore unresolved, not
+  fixed - with zero failures there is nothing to measure against.
+- Over-escalation sits at 0.318: seven enquiries routed to a human that did not
+  need one. That is the deliberate cost of escalation recall at 1.000, but it is
+  the number to watch if a queue ever gets noisy.
+- Prompt growth has roughly doubled input tokens per case (15.3k to 38.7k per
+  run). Free tier, so no cost - but it is the first thing to measure if this
+  ever runs on a paid plan, alongside caching that stable prefix.

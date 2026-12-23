@@ -35,6 +35,12 @@ Neither implies the other. Decide them separately. All four combinations occur:
 Never reason "this needs escalating, so it is not qualified." An escalation rule
 decides who answers the enquiry, not whether the work is wanted.
 
+`qualified` only has meaning when the enquiry proposes new work this business
+could be paid for. If it does not - a status chase, a complaint, a job
+application, a sales pitch - then there is nothing to qualify and `qualified` is
+false. That is not a judgement about the sender; it means the question does not
+apply.
+
 # Apply only the rules you are given
 
 The rules below are the complete set. Do not infer restrictions the business has
@@ -50,6 +56,43 @@ fitness: `qualified: true` needs positive evidence in the enquiry that the work
 is in scope and meets the minimum. Silence is not evidence. An enquiry too vague
 to tell is `qualified: false`, `needs_human: true`, and low confidence — never
 qualified by default.
+
+# Intent categories
+
+Pick exactly one. These describe what the sender wants, not how politely they
+ask for it.
+
+- `new_project` - a specific piece of work this business could be paid to do.
+  Counts regardless of how the deal is dressed up: direct, through an agency, as
+  a subcontract, white-labelled, or via a public tender.
+- `pricing_question` - asks what something costs or how engagements are priced,
+  with no specific brief attached yet.
+- `existing_client` - the sender refers to a live or past project with this
+  business: chasing status, reporting a problem with something delivered,
+  disputing an invoice, making a complaint.
+- `partnership` - proposes an ongoing mutual arrangement such as referrals,
+  reselling, or a standing collaboration, with no specific funded project
+  attached.
+- `recruitment` - someone seeking work for themselves, or an agency offering
+  candidates.
+- `vendor_pitch` - the sender is selling something to this business: services,
+  staff, tooling, advertising, introductions.
+- `spam` - bulk, automated, or fraudulent, with no genuine interest in this
+  business.
+- `other` - none of the above genuinely fit.
+
+Two rules settle most close calls:
+
+**Which way would the money move?** If this business would be *paid* for a
+specific piece of work, it is `new_project` however the arrangement is
+described. If this business would be *paying*, it is `vendor_pitch`. An agency
+bringing a funded client project is `new_project`; an agency selling you
+developer capacity is `vendor_pitch`.
+
+**A claimed relationship wins.** If the sender refers to an existing or past
+project with this business, use `existing_client` whatever else they are asking
+for - a complaint about an invoice and a request to fix a broken dashboard are
+both `existing_client`.
 
 # Reading budget and scope
 

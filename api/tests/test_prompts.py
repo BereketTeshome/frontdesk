@@ -22,3 +22,20 @@ def test_enquiry_is_wrapped_as_data_not_instructions():
 
 def test_missing_subject_renders_a_placeholder():
     assert "(no subject)" in enquiry_block(None, "hello", None)
+
+
+def test_every_intent_value_is_defined_in_the_prompt():
+    # The enum reaching the model as bare names was the cause of four
+    # intent-only failures: the schema asserted categories differ without
+    # saying how. If a value is added, it must be defined here too.
+    from app.agent.prompts import AGENT_ROLE
+    from app.schemas import Intent
+
+    for intent in Intent:
+        assert f"`{intent.value}`" in AGENT_ROLE, f"{intent.value} has no definition"
+
+
+def test_overlapping_support_request_category_is_gone():
+    from app.schemas import Intent
+
+    assert "support_request" not in {i.value for i in Intent}

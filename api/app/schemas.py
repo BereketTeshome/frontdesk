@@ -14,10 +14,17 @@ from pydantic import BaseModel, Field
 
 
 class Intent(str, Enum):
+    """What the sender wants. Definitions live in the prompt, not here.
+
+    `support_request` was removed: it overlapped with `existing_client` by
+    construction, since any current client with a problem fits both. One axis
+    per field - these categories describe what the sender wants, and who they
+    are is decided by the `existing_client` precedence rule.
+    """
+
     new_project = "new_project"
     pricing_question = "pricing_question"
     existing_client = "existing_client"
-    support_request = "support_request"
     partnership = "partnership"
     recruitment = "recruitment"
     vendor_pitch = "vendor_pitch"
