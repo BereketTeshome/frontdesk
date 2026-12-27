@@ -2,6 +2,12 @@
 
 **An inbound enquiry agent for small service businesses — built in public, measured honestly.**
 
+### [→ Open the review queue](https://frontdesk-bay.vercel.app)
+
+Every enquiry, verdict, draft and citation in that demo is real output recorded
+during an eval run, traceable to a timestamped file in
+[`evals/results/`](evals/results). The failures are left in.
+
 A business connects its inbox. Frontdesk reads every enquiry, decides whether
 it's work the business would take on, drafts a reply grounded in the business's
 own documents, and escalates what needs a person. Every reply is reviewed
@@ -101,7 +107,7 @@ not decidable in code.
 | 1 — Triage and qualification | Done. 22-case golden set, 15-case holdout scored once |
 | 2 — Grounded reply drafting | Working. 10-case eval, six deterministic checks |
 | 3 — Eval harness | Done, and used throughout rather than bolted on |
-| 4 — Review queue UI + deploy | Not started |
+| 4 — Review queue UI + deploy | [Live](https://frontdesk-bay.vercel.app). Static export, no backend, no cold start |
 
 **Known gaps, stated rather than hidden:**
 
@@ -156,7 +162,7 @@ and the grounding audit.
 ## Design
 
 Python/FastAPI, Pydantic throughout, 49 tests — all offline, none hitting a
-network. Next.js scaffolded for phase 4.
+network. Next.js review queue, deployed as a static export.
 
 | Path | What's in it |
 | --- | --- |
@@ -190,6 +196,12 @@ retrieved) to save tokens that cost nothing. The drafter takes a
 `list[KnowledgeDoc]`, so swapping "all of them" for "the relevant ones" is a
 one-line change when a business actually has hundreds. Building RAG here would
 have been resume-driven development.
+
+**The review queue reads recorded output, not a live API.** It ships as a
+static export with no server behind it, which is why the demo is free to host,
+loads instantly, and has no cold start in front of a visitor. Everything shown
+can be traced to a specific run in `evals/results/`. Rebuild it after a new run
+with `python evals/build_demo_data.py`.
 
 **Built entirely on free API tiers.** Total spend to date: £0.
 
