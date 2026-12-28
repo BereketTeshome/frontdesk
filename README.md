@@ -65,8 +65,8 @@ Written up properly in [`docs/`](docs/). The short version:
 - **Most failures were schema defects, not prompt problems.** Two intent
   categories overlapped by definition — a current client with a broken system
   satisfied both — so the model had no principled way to choose. Deleting one
-  category and defining the rest moved five cases. Three rounds of prompt tuning
-  before that moved four and broke two.
+  category and defining the rest moved five cases, breaking nothing. The two
+  rounds of prompt tuning before it netted four and broke three on the way.
 - **Fixing one failure caused a worse one.** Forbidding the drafter from saying
   "our documents don't cover that" removed its only way to express *I haven't
   been told* — so it invented a company policy and declined a live prospect with
